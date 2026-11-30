@@ -192,6 +192,7 @@ function render(d) {
 
   renderPortfolio(d);
   try { renderScalp(d); } catch (e) { console.error(e); }
+  try { renderFund(d); } catch (e) { console.error(e); }
   renderLog(d);
   $('#notes').innerHTML = d.notes.length ? d.notes.map(n => `<div class="cell"><div class="cell-main"><p class="note-t">${tPL(n.at)}</p><p class="note-x">${esc(n.text)}</p></div></div>`).join('')
     : '<div class="cell"><span class="muted">Brak notatek.</span></div>';
@@ -216,6 +217,18 @@ function renderTrend(d) {
   $('#trendBox').innerHTML = `<h2 class="sec">Strategia trend <span class="sec-note">${tb ? zl(tb.value) + ' zł' : ''}</span></h2><div class="group">${rows}</div>
     <p class="foot">Bez AI. Kupuje tylko, gdy cena jest nad średnią 50 dni i przebija szczyt z 20 dni. Ryzyko 1% portfela na transakcję, sprzedaż pod średnią 20 dni albo na stopie. Sprawdza co 5 minut.</p>
     ${log ? `<h2 class="sec">Ruchy strategii</h2><div class="group">${log}</div>` : ''}`;
+}
+
+function renderFund(d) {
+  const f = d.fund, box = $('#fundBox'); if (!box) return;
+  if (!f) { box.innerHTML = ''; return; }
+  const pl = f.value - 200, s = f.scan || {};
+  const pos = Object.entries(f.positions || {}).map(([c, p]) => `<div class="cell ind">${avatar(c)}<div class="cell-main"><p class="t1">${c}</p><p class="t2">kupione ${tPL(p.at)} · stop $${px(p.stopUSD)}</p></div><div class="cell-r"><p class="price">${zl(p.costPLN)} zł</p></div></div>`).join('');
+  const tr = (f.trades || []).slice(0, 6).map(t => `<div class="cell ind">${avatar(t.symbol)}<div class="cell-main"><p class="t1">${t.side === 'KUPNO' ? 'Kupno' : 'Sprzedaż'} ${t.symbol}</p><p class="t2" style="white-space:normal">${tPL(t.at)} · ${esc(t.reason)}</p></div><div class="cell-r"><p class="price">${zl(t.amountPLN)} zł</p>${t.plPLN != null ? `<span class="chg ${cls(t.plPLN)}">${t.plPLN >= 0 ? '+' : ''}${zl(t.plPLN)} zł</span>` : ''}</div></div>`).join('');
+  box.innerHTML = `<h2 class="sec">Domain Fund <span class="sec-note">${zl(f.value)} zł</span></h2>
+    <div class="group"><div class="cell"><div class="cell-main"><p class="t1">${pl >= 0 ? '+' : ''}${zl(pl)} zł od startu${f.killed ? ' · WYŁĄCZNIK' : ''}</p><p class="t2" style="white-space:normal">Reżim BTC: ${esc(s.regime || '?')} · sygnały dziś: ${esc((s.signals || []).join(', ') || 'brak')}${s.blocked ? ' (' + esc(s.blocked) + ')' : ''} · na celowniku: ${esc((s.tight || []).slice(0, 5).join(', ') || 'brak')}</p></div></div>
+    ${f.brief ? `<div class="cell"><div class="cell-main"><p class="t1">Raport ${tPL(f.brief.at)}</p><p class="t2" style="white-space:normal">${esc(f.brief.body)}</p></div></div>` : ''}${pos}${tr}</div>
+    <p class="foot">Handluje tylko setupem, który przeszedł 7 bramek na ~4 latach danych: ściśnięcie zmienności z filtrem reżimu. Ryzyko 0,9% na transakcję, stop od pierwszej sekundy, limit -3% dziennie, wyłącznik przy -15%. Raport codziennie o 8:00.</p>`;
 }
 
 function renderScalp(d) {

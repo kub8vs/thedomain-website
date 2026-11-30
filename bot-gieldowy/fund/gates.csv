@@ -1,0 +1,10 @@
+idea,wariant,transakcje_poza_proba,sr_netto_proc,pf,koszty_x2_ok,poza_proba_ok,odpornosc_ok,mc_dd95_proc,baseline_ok,probka_ok,bramki
+"Wybicie trendu (20-dniowy szczyt)",bez filtra,202,4.46,1.64,True,True,True,51.7,True,True,6/7
+"Ściśnięcie zmienności",bez filtra,163,1.11,1.18,True,True,True,48.0,True,True,6/7
+"Odbicie po wyprzedaży (flush)",bez filtra,27,5.64,8.47,True,True,True,3.7,True,False,6/7
+"RSI(2) w trendzie",bez filtra,630,-0.63,0.81,False,False,False,71.1,False,True,2/7
+"Rotacja momentum (top 3 tygodniowo)",bez filtra,237,1.48,1.29,True,True,False,47.7,True,True,5/7
+"Wybicie trendu (20-dniowy szczyt)",filtr reżimu (bez bessy BTC; ryzyko 1%),164,6.66,1.99,True,True,,23.0,,True,
+"Ściśnięcie zmienności",filtr reżimu (bez bessy BTC; ryzyko 1%),97,4.59,1.75,True,True,,15.8,,True,
+"Rotacja momentum (top 3 tygodniowo)",filtr reżimu (bez bessy BTC; ryzyko 1%),197,1.77,1.33,True,True,,29.3,,True,
+"Odbicie po wyprzedaży (flush)",filtr reżimu (bez bessy BTC; ryzyko 1%),27,5.64,8.47,True,True,,3.5,,False,

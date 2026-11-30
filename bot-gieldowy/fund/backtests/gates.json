@@ -1,0 +1,201 @@
+{
+ "Wybicie trendu (20-dniowy szczyt)": {
+  "oos": {
+   "n": 202,
+   "win": 33,
+   "avg": 4.46,
+   "pf": 1.64,
+   "tot": 900.2
+  },
+  "oos_2x": {
+   "n": 202,
+   "win": 32,
+   "avg": 4.06,
+   "pf": 1.56,
+   "tot": 819.4
+  },
+  "grid_positive": "8/8",
+  "coins_positive": 64,
+  "regimes": {
+   "hossa": 8.28,
+   "boczny": 3.78,
+   "bessa": -5.07
+  },
+  "random_avg": 0.99,
+  "buyhold_avg": -1.5,
+  "mc_dd95": 51.7,
+  "eq_dd": [
+   280.0,
+   62.5
+  ],
+  "gates": {
+   "1 Powód": true,
+   "2 Koszty x2": true,
+   "3 Poza próbą": true,
+   "4 Odporność": true,
+   "5 Szczęście (MC)": false,
+   "6 Baseline": true,
+   "7 Próbka": true
+  },
+  "passed": 6
+ },
+ "Ściśnięcie zmienności": {
+  "oos": {
+   "n": 163,
+   "win": 41,
+   "avg": 1.11,
+   "pf": 1.18,
+   "tot": 181.0
+  },
+  "oos_2x": {
+   "n": 163,
+   "win": 38,
+   "avg": 0.71,
+   "pf": 1.11,
+   "tot": 115.8
+  },
+  "grid_positive": "6/6",
+  "coins_positive": 50,
+  "regimes": {
+   "hossa": 3.89,
+   "bessa": -4.01,
+   "boczny": 5.41
+  },
+  "random_avg": 0.43,
+  "buyhold_avg": -1.34,
+  "mc_dd95": 48.0,
+  "eq_dd": [
+   24.8,
+   57.3
+  ],
+  "gates": {
+   "1 Powód": true,
+   "2 Koszty x2": true,
+   "3 Poza próbą": true,
+   "4 Odporność": true,
+   "5 Szczęście (MC)": false,
+   "6 Baseline": true,
+   "7 Próbka": true
+  },
+  "passed": 6
+ },
+ "Odbicie po wyprzedaży (flush)": {
+  "oos": {
+   "n": 27,
+   "win": 85,
+   "avg": 5.64,
+   "pf": 8.47,
+   "tot": 152.2
+  },
+  "oos_2x": {
+   "n": 27,
+   "win": 85,
+   "avg": 5.24,
+   "pf": 7.44,
+   "tot": 141.4
+  },
+  "grid_positive": "7/9",
+  "coins_positive": 85,
+  "regimes": {
+   "boczny": 3.71,
+   "hossa": 5.71
+  },
+  "random_avg": -0.35,
+  "buyhold_avg": -0.55,
+  "mc_dd95": 3.7,
+  "eq_dd": [
+   35.1,
+   3.7
+  ],
+  "gates": {
+   "1 Powód": true,
+   "2 Koszty x2": true,
+   "3 Poza próbą": true,
+   "4 Odporność": true,
+   "5 Szczęście (MC)": true,
+   "6 Baseline": true,
+   "7 Próbka": false
+  },
+  "passed": 6
+ },
+ "RSI(2) w trendzie": {
+  "oos": {
+   "n": 630,
+   "win": 58,
+   "avg": -0.63,
+   "pf": 0.81,
+   "tot": -395.7
+  },
+  "oos_2x": {
+   "n": 630,
+   "win": 54,
+   "avg": -1.03,
+   "pf": 0.71,
+   "tot": -647.7
+  },
+  "grid_positive": "0/6",
+  "coins_positive": 27,
+  "regimes": {
+   "hossa": -0.54,
+   "boczny": -0.42,
+   "bessa": -1.97
+  },
+  "random_avg": -0.08,
+  "buyhold_avg": -0.68,
+  "mc_dd95": 71.1,
+  "eq_dd": [
+   -59.0,
+   64.6
+  ],
+  "gates": {
+   "1 Powód": true,
+   "2 Koszty x2": false,
+   "3 Poza próbą": false,
+   "4 Odporność": false,
+   "5 Szczęście (MC)": false,
+   "6 Baseline": false,
+   "7 Próbka": true
+  },
+  "passed": 2
+ },
+ "Rotacja momentum (top 3 tygodniowo)": {
+  "oos": {
+   "n": 237,
+   "win": 41,
+   "avg": 1.48,
+   "pf": 1.29,
+   "tot": 350.2
+  },
+  "oos_2x": {
+   "n": 237,
+   "win": 39,
+   "avg": 1.08,
+   "pf": 1.2,
+   "tot": 255.4
+  },
+  "grid_positive": "9/9",
+  "coins_positive": 45,
+  "regimes": {
+   "hossa": 1.55,
+   "boczny": 3.17,
+   "bessa": 0.03
+  },
+  "random_avg": 0.13,
+  "buyhold_avg": -0.83,
+  "mc_dd95": 47.7,
+  "eq_dd": [
+   68.6,
+   42.1
+  ],
+  "gates": {
+   "1 Powód": true,
+   "2 Koszty x2": true,
+   "3 Poza próbą": true,
+   "4 Odporność": false,
+   "5 Szczęście (MC)": false,
+   "6 Baseline": true,
+   "7 Próbka": true
+  },
+  "passed": 5
+ }
+}

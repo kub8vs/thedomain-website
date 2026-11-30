@@ -1,0 +1,120 @@
+{
+ "Wybicie trendu (20-dniowy szczyt)": {
+  "n": 202,
+  "avg": 4.46,
+  "pf": 1.64,
+  "alloc": 0.098,
+  "eq": 113.2,
+  "dd": 37.7,
+  "mc95": 29.0,
+  "years": {
+   "2024": 120.5,
+   "2025": -24.9,
+   "2026": -7.8
+  },
+  "oos2x": true
+ },
+ "Wybicie trendu (20-dniowy szczyt) +filtr reżimu": {
+  "n": 164,
+  "avg": 6.66,
+  "pf": 1.99,
+  "alloc": 0.095,
+  "eq": 152.7,
+  "dd": 25.0,
+  "mc95": 23.0,
+  "years": {
+   "2024": 119.1,
+   "2025": -23.5,
+   "2026": 8.4
+  },
+  "oos2x": true
+ },
+ "Ściśnięcie zmienności": {
+  "n": 163,
+  "avg": 1.11,
+  "pf": 1.18,
+  "alloc": 0.11,
+  "eq": 16.7,
+  "dd": 37.1,
+  "mc95": 29.7,
+  "years": {
+   "2024": 5.4,
+   "2025": 23.6,
+   "2026": -9.1
+  },
+  "oos2x": true
+ },
+ "Ściśnięcie zmienności +filtr reżimu": {
+  "n": 97,
+  "avg": 4.59,
+  "pf": 1.75,
+  "alloc": 0.091,
+  "eq": 46.0,
+  "dd": 11.7,
+  "mc95": 15.8,
+  "years": {
+   "2024": 9.2,
+   "2025": 16.4,
+   "2026": 15.0
+  },
+  "oos2x": true
+ },
+ "Rotacja momentum (top 3 tygodniowo)": {
+  "n": 237,
+  "avg": 1.48,
+  "pf": 1.29,
+  "alloc": 0.128,
+  "eq": 45.1,
+  "dd": 29.2,
+  "mc95": 32.6,
+  "years": {
+   "2024": 36.3,
+   "2025": 1.0,
+   "2026": 7.3
+  },
+  "oos2x": true
+ },
+ "Rotacja momentum (top 3 tygodniowo) +filtr reżimu": {
+  "n": 197,
+  "avg": 1.77,
+  "pf": 1.33,
+  "alloc": 0.119,
+  "eq": 42.9,
+  "dd": 27.6,
+  "mc95": 29.3,
+  "years": {
+   "2024": 31.9,
+   "2025": 0.9,
+   "2026": 8.9
+  },
+  "oos2x": true
+ },
+ "Odbicie po wyprzedaży (flush)": {
+  "n": 27,
+  "avg": 5.64,
+  "pf": 8.47,
+  "alloc": 0.188,
+  "eq": 32.8,
+  "dd": 3.5,
+  "mc95": 3.5,
+  "years": {
+   "2024": 15.5,
+   "2025": 13.2
+  },
+  "oos2x": true
+ },
+ "Odbicie po wyprzedaży (flush) +filtr reżimu": {
+  "n": 27,
+  "avg": 5.64,
+  "pf": 8.47,
+  "alloc": 0.188,
+  "eq": 32.8,
+  "dd": 3.5,
+  "mc95": 3.5,
+  "years": {
+   "2024": 15.5,
+   "2025": 13.2
+  },
+  "oos2x": true
+ }
+}
