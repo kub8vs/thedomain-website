@@ -57,7 +57,9 @@ h2{font:800 clamp(34px,6vw,76px)/.98 var(--display);letter-spacing:-.02em;text-t
 header.top{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.top.solid{background:rgba(6,4,9,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-header.top .brand{font:800 18px/1 var(--display);letter-spacing:.08em}
+header.top .brand{display:block;opacity:0;transform:translateY(-8px) scale(.92);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+header.top .brand img{height:58px;width:auto;filter:drop-shadow(0 0 10px rgba(160,92,255,.45))}
+header.top.solid .brand{opacity:1;transform:none;pointer-events:auto}
 header.top nav{display:flex;gap:28px;font:500 14px/1 var(--body);color:var(--muted)}
 header.top nav a:hover{color:var(--fg)}
 header.top .btn{padding:14px 18px;font-size:12px}
@@ -266,7 +268,7 @@ main,header,footer{position:relative;z-index:1}
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#start">SŁOTU</a>
+    <a class="brand" href="#start" aria-label="SŁOTU Barber, do góry"><img src="img/logo-neon.webp" alt="SŁOTU Barber" width="1400" height="873"></a>
     <nav aria-label="Menu">
       <a href="#dobierz">Dobierz usługę</a>
       <a href="#cennik">Cennik</a>
