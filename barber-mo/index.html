@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0E0603">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0E0603; --ink2:#1A0F0A; --orange:#D05029; --orange2:#E76E3F; --peach:#F0BE9B; --cream:#FDF4ED;
@@ -337,6 +337,110 @@ footer .legal a{margin-left:18px}
   .opt{grid-template-columns:1fr auto}
   .opt .tm{display:none}
 }
+
+/* ===== v2 minimal / elegant ===== */
+:root{--r:18px;--r-sm:12px;--line:rgba(253,244,237,.1)}
+body{background:#110B08;font-weight:400}
+.d{font-family:Inter,sans-serif;font-stretch:100%;font-weight:500;font-style:normal;text-transform:none;letter-spacing:-.045em;line-height:1.02}
+.d em,h2 em,h3 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--orange2)}
+.hero h1{font-size:clamp(46px,7.6vw,118px)}
+h2.d{font-size:clamp(34px,4.6vw,68px)}
+.btn{border-radius:999px;padding:15px 26px;font-weight:600;box-shadow:0 8px 24px -10px rgba(208,80,41,.6)}
+.btn.ghost{box-shadow:inset 0 0 0 1px rgba(253,244,237,.22)}
+.btn.sm{padding:10px 18px}
+.eyebrow{font-weight:500;letter-spacing:.14em;font-size:12px;color:var(--peach)}
+.eyebrow::before{width:6px;height:6px;border-radius:50%;transform:none}
+.book .eyebrow,.about .eyebrow{color:var(--orange)}
+nav.top{margin:12px;border-radius:999px;padding:10px 12px 10px 22px;top:0;left:0;right:0}
+nav.top.s{border:1px solid var(--line)}
+nav.top .lg img{height:18px}
+.hero{padding-bottom:56px}
+.hero .bg img{filter:grayscale(.35) brightness(.55) contrast(.95)}
+.hero .bg::after{background:linear-gradient(180deg,rgba(17,11,8,.35),rgba(17,11,8,.2) 40%,rgba(17,11,8,.95) 90%,#110B08)}
+.rate b{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:56px}
+.quick{width:min(1280px,100% - 40px);margin:0 auto;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.quick a:hover{background:rgba(208,80,41,.12);color:var(--cream)}
+.quick a:hover small{color:var(--muted)}
+.marq{background:none;color:var(--muted);transform:none;margin:56px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.marq .t{padding:18px 0;animation-duration:40s}
+.marq span{font-family:Inter;font-stretch:100%;font-style:normal;font-weight:400;text-transform:none;font-size:15px;gap:34px;padding-right:34px}
+.marq .star{color:var(--orange);width:.7em;height:.7em}
+.book{border-radius:32px 32px 0 0;margin-top:80px}
+.bk{border-top:0;gap:28px}
+.steps{border-bottom:1px solid rgba(14,6,3,.1)}
+.steps button{border-bottom-width:2px;font-weight:500}
+.steps button span{font-family:Inter;font-style:normal;font-weight:500;opacity:.5}
+.pane h3{font-weight:500;letter-spacing:-.02em}
+.opts{border-top:0;display:flex;flex-direction:column;gap:6px}
+.opt{border:1px solid rgba(14,6,3,.08);border-radius:var(--r-sm);background:#fff;padding:18px 20px}
+.opt:hover{padding-left:20px;background:#fff;border-color:rgba(208,80,41,.45)}
+.opt.sel{padding-left:20px;background:var(--ink);border-color:var(--ink)}
+.opt b{font-weight:500}
+.opt .pr,.prow .pp{font-family:Inter;font-stretch:100%;font-style:normal;font-weight:500;font-size:19px;letter-spacing:-.02em}
+.barbers{border:0;gap:10px}
+.bb{border:1px solid rgba(14,6,3,.08)!important;border-radius:var(--r);overflow:hidden;background:#fff}
+.bb .ph .any{font-family:'Instrument Serif';font-style:italic;font-weight:400}
+.bb .nm{font-weight:500}
+.days{border:0;gap:8px}
+.day{border:1px solid rgba(14,6,3,.08)!important;border-radius:var(--r-sm);background:#fff;min-width:74px}
+.day b{font-family:Inter;font-style:normal;font-weight:500;font-stretch:100%;font-size:22px}
+.slot{border-radius:999px;border-color:rgba(14,6,3,.12);background:#fff;font-weight:500}
+.slot:disabled{background:transparent}
+.fld input{border-radius:var(--r-sm);border-color:rgba(14,6,3,.12)}
+.sum{border-radius:24px;padding:30px}
+.sum h4,.sum .tot b{font-family:Inter;font-style:normal;font-stretch:100%;text-transform:none;font-weight:500;letter-spacing:-.02em}
+.sum h4{font-size:20px}
+.sum .tot b{font-size:34px;color:var(--cream)}
+.myvisit{border-left:0;border-radius:var(--r-sm)}
+.finder .qs{border-top:0;gap:12px}
+.q,.q+.q{border:1px solid var(--line)!important;border-radius:var(--r);padding:24px}
+.q h4 b{font-family:'Instrument Serif';font-weight:400;font-size:22px}
+.q button{font-weight:500;border-bottom-color:var(--line)}
+.q button:last-child{border-bottom:0}
+.result{border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#D05029,#E9875A)}
+.result .tx .btn{box-shadow:none}
+.plist{border-top:1px solid var(--line)}
+.prow .pn{font-weight:500;font-size:19px}
+.ptag{border-radius:999px;padding:3px 9px;font-weight:600;text-transform:none;letter-spacing:0;background:rgba(208,80,41,.16);color:var(--orange2)}
+.price .stick img{border-radius:24px}
+.team{border-top:0;gap:14px}
+.tm{border:0!important;padding:0}
+.tm .ph{border-radius:24px}
+.tm .ph .nm{font-family:'Instrument Serif';font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:clamp(40px,4vw,62px)}
+.tm .info{padding:16px 6px 0}
+.gal figure{border-radius:22px}
+.gal figcaption{border-radius:999px;background:rgba(17,11,8,.75);backdrop-filter:blur(8px);text-transform:none;letter-spacing:0;font-weight:500;padding:5px 12px}
+.rev .num{font-family:'Instrument Serif';font-weight:400;color:var(--orange2);letter-spacing:-.03em}
+.rev .bars i{border-radius:999px;height:4px}
+.quote p{font-family:'Instrument Serif';font-weight:400;font-stretch:100%;text-transform:none;font-size:clamp(26px,3.2vw,44px)}
+.about{background:linear-gradient(180deg,#110B08 0%,#6E2A17 22%,#D05029 50%,#F0BE9B 82%,#FDF4ED 100%);border-radius:0}
+.about .d em{color:#FDF4ED}
+.about .ph img{border-radius:28px}
+.about .ph .stk{border-radius:999px;transform:none;right:16px;top:16px;background:rgba(14,6,3,.8);backdrop-filter:blur(8px)}
+.about .facts{border-top:1px solid rgba(14,6,3,.25)}
+.about .facts b{font-family:'Instrument Serif';font-weight:400;font-size:48px}
+.visit{border:1px solid var(--line);border-radius:24px;padding:0 30px}
+.visit>div:first-child{padding-left:0}
+.faq summary{font-weight:500}
+.faq summary i::before,.faq summary i::after{height:1.5px}
+.final h2{font-size:clamp(48px,8.4vw,132px)}
+.cookie{border-radius:var(--r)}
+.toast{border-radius:999px}
+.mcta .btn{border-radius:999px}
+#intro .bar{display:none}
+#intro .lg img{transform:none;opacity:0;filter:blur(14px);animation:lgSoft 1.1s cubic-bezier(.2,.7,.2,1) .2s forwards}
+@keyframes lgSoft{from{opacity:0;filter:blur(14px);transform:scale(.96)}to{opacity:1;filter:none;transform:none}}
+#intro{transition:opacity .9s ease,transform .9s ease}
+#intro.out{clip-path:none;opacity:0;transform:scale(1.03)}
+@media (max-width:900px){
+  nav.top{margin:8px}
+  .barbers{grid-template-columns:1fr 1fr}
+  .visit{padding:0 20px}
+  .visit>div+div{padding-left:0}
+  .q,.q+.q{padding:20px}
+  .book{border-radius:24px 24px 0 0}
+}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -364,7 +468,7 @@ footer .legal a{margin-left:18px}
   <div class="bg"><img src="img/studio.webp" alt="Wnętrze barber.mo" id="heroImg" width="1100" height="1956"></div>
   <div class="wrap">
     <div class="tag"><span class="dot"></span><span id="freeTag">Sprawdzam wolne terminy…</span></div>
-    <h1 class="d"><span class="ln"><span>Fryzura,</span></span><span class="ln"><span>o którą</span></span><span class="ln"><span class="o">zapytają.</span></span></h1>
+    <h1 class="d"><span class="ln"><span>Fryzura,</span></span><span class="ln"><span>o którą</span></span><span class="ln"><em>zapytają.</em></span></h1>
     <div class="row">
       <div>
         <p class="lead">Strzyżenie, broda, freestyle i metamorfozy w Łodzi. Wybierz barbera i godzinę w 30 sekund, bez aplikacji i bez logowania.</p>
@@ -392,7 +496,7 @@ footer .legal a{margin-left:18px}
 <section class="book sec" id="rezerwacja">
   <div class="wrap">
     <div class="eyebrow">Rezerwacja online</div>
-    <h2 class="d rv"><span class="mask"><span>Wybierz.</span></span><span class="mask"><span>Klik.</span></span><span class="mask"><span style="color:var(--orange)">Siedzisz w fotelu.</span></span></h2>
+    <h2 class="d rv"><span class="mask"><span>Wybierz.</span></span><span class="mask"><span>Klik.</span></span><span class="mask"><em>siedzisz w fotelu.</em></span></h2>
     <p class="sub">Własny system rezerwacji barber.mo. Bez prowizji dla pośredników, przypomnienie SMS dzień przed wizytą.</p>
 
     <div class="bk rv">
@@ -461,7 +565,7 @@ footer .legal a{margin-left:18px}
 <section class="sec finder" id="dobierz">
   <div class="wrap">
     <div class="eyebrow">Dobierz fryzurę</div>
-    <h2 class="d rv"><span class="mask"><span>3 pytania.</span></span><span class="mask"><span>Zero zgadywania.</span></span></h2>
+    <h2 class="d rv"><span class="mask"><span>3 pytania.</span></span><span class="mask"><span><em>zero zgadywania.</em></span></span></h2>
     <p class="sub">Nie wiesz, którą usługę kliknąć? Odpowiedz na trzy pytania, a podpowiemy usługę, barbera i cenę. Jednym klikiem przeniesiesz to do rezerwacji.</p>
     <div class="qs rv">
       <div class="q" data-q="hair"><h4><b>1</b>Jakie masz włosy?</h4>
@@ -486,7 +590,7 @@ footer .legal a{margin-left:18px}
   <div class="wrap price">
     <div class="stick">
       <div class="eyebrow">Cennik</div>
-      <h2 class="d rv"><span class="mask"><span>Jasne</span></span><span class="mask"><span>ceny.</span></span></h2>
+      <h2 class="d rv"><span class="mask"><span>Jasne</span></span><span class="mask"><span><em>ceny.</em></span></span></h2>
       <p class="sub">Kliknij usługę, a od razu przeniesiemy ją do rezerwacji.</p>
       <img src="img/cut2.webp" alt="Strzyżenie w barber.mo" loading="lazy" width="1100" height="1946">
     </div>
@@ -498,7 +602,7 @@ footer .legal a{margin-left:18px}
 <section class="sec" id="barberzy" style="padding-top:40px">
   <div class="wrap">
     <div class="eyebrow">Barberzy</div>
-    <h2 class="d rv"><span class="mask"><span>Trzech ludzi.</span></span><span class="mask"><span>Jeden poziom.</span></span></h2>
+    <h2 class="d rv"><span class="mask"><span>Trzech ludzi.</span></span><span class="mask"><span><em>jeden poziom.</em></span></span></h2>
     <div class="team" id="team"></div>
   </div>
 </section>
@@ -516,7 +620,7 @@ footer .legal a{margin-left:18px}
     <div class="rev rv" id="revBox">
       <div class="num">5.0</div>
       <div>
-        <h2 class="d" style="font-size:clamp(34px,4.6vw,64px)"><span id="revCount">0</span> opinii.<br>1008 na pięć.</h2>
+        <h2 class="d" style="font-size:clamp(34px,4.6vw,64px)"><span id="revCount">0</span> opinii.<br><em>1008 na pięć.</em></h2>
         <div class="bars" style="margin-top:26px">
           <div><span>5</span><i style="--w:99.6%"></i><span>1008</span></div>
           <div><span>4</span><i style="--w:.2%"></i><span>2</span></div>
@@ -539,7 +643,7 @@ footer .legal a{margin-left:18px}
   <div class="wrap g">
     <div class="rv">
       <div class="eyebrow" style="color:var(--ink)">O nas</div>
-      <h2 class="d"><span class="mask"><span>Nie strzyżemy</span></span><span class="mask"><span>„na szybko”.</span></span></h2>
+      <h2 class="d"><span class="mask"><span>Nie strzyżemy</span></span><span class="mask"><span><em>„na szybko”.</em></span></span></h2>
       <p>barber.mo to studio Mo i jego ekipy na łódzkiej Górnej. Szare betonowe ściany, heksagonalne światło i fotel, w którym masz czas. Robimy tekstury, fade’y, wzory freestyle, brody i pełne metamorfozy, a każdą fryzurę dopasowujemy do Ciebie, nie do trendu z TikToka.</p>
       <div class="facts">
         <div><b>5.0</b><small>średnia ocen</small></div>
@@ -557,7 +661,7 @@ footer .legal a{margin-left:18px}
     <div class="visit">
       <div>
         <div class="eyebrow">Dojazd</div>
-        <h3 class="d">Milionowa 8a<br>Łódź, Górna</h3>
+        <h3 class="d">Milionowa 8a<br><em>Łódź, Górna</em></h3>
         <ul>
           <li><span>Kod pocztowy</span><span>93-193</span></li>
           <li><span>Parking</span><span>Tak, przy salonie</span></li>
@@ -575,7 +679,7 @@ footer .legal a{margin-left:18px}
 
     <div style="margin-top:110px">
       <div class="eyebrow">FAQ</div>
-      <h2 class="d rv"><span class="mask"><span>Pytania</span></span></h2>
+      <h2 class="d rv"><span class="mask"><span>Najczęstsze <em>pytania</em></span></span></h2>
       <div class="faq">
         <details><summary>Czy muszę zakładać konto, żeby się umówić?<i></i></summary><p>Nie. Podajesz tylko imię i numer telefonu. Dostajesz SMS z potwierdzeniem i przypomnienie dzień przed wizytą.</p></details>
         <details><summary>Jak odwołać albo przełożyć wizytę?<i></i></summary><p>Kliknij link z SMS-a albo wejdź na stronę: Twoja wizyta jest zapisana na górze sekcji rezerwacji, z przyciskiem „Odwołaj”.</p></details>
@@ -590,7 +694,7 @@ footer .legal a{margin-left:18px}
 
 <section class="final">
   <div class="wrap">
-    <h2 class="d rv"><span class="mask"><span>Twoje miejsce</span></span><span class="mask"><span class="o">czeka.</span></span></h2>
+    <h2 class="d rv"><span class="mask"><span>Twoje miejsce</span></span><span class="mask"><em>czeka.</em></span></h2>
     <div style="margin-top:36px;display:flex;gap:12px;flex-wrap:wrap"><a href="#rezerwacja" class="btn">Zarezerwuj wizytę <span class="arr">→</span></a><a href="https://www.instagram.com/barb3r.mo" target="_blank" rel="noopener" class="btn ghost">Instagram</a></div>
   </div>
 </section>
@@ -698,7 +802,7 @@ $('#next').onclick=()=>{if(st.step<3)return go(st.step+1);confirmB()};
 function confirmB(){const f=$('#form'),s=SVC.find(x=>x.id===st.svc),b=BB.find(x=>x.id===st.bb);
  const v={svc:s.n,bb:b.id==='any'?'Mo':b.n,ts:st.day.getTime(),time:st.time,dur:s.t,p:s.p,name:f.name.value.trim()};
  localStorage.setItem('bmoVisit',JSON.stringify(v));
- $('#doneTxt').innerHTML=`Do zobaczenia,<br><span style="color:var(--orange)">${esc(v.name)}!</span>`;
+ $('#doneTxt').innerHTML=`Do zobaczenia,<br><em>${esc(v.name)}!</em>`;
  $('#doneSub').textContent=`${v.svc} u ${v.bb}, ${fmtDate(new Date(v.ts))} o ${v.time}. SMS z potwierdzeniem już leci (w wersji demo nic nie wysyłamy).`;
  st.step=4;$$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===4));$('#steps').style.visibility='hidden';upd();showVisit();toast('Wizyta zarezerwowana ✓')}
 function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
