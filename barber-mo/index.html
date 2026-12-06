@@ -565,6 +565,72 @@ body.ready .f3{transform:translateX(62%) rotate(10deg) scale(.9);transition-dela
   .fc figcaption{display:none}
   .hx-bottom{gap:1rem}
 }
+/* ===== v5 hero: centered logo + photo stage ===== */
+.hx{background:radial-gradient(70% 55% at 50% 62%,rgba(240,140,95,.55),transparent 70%),linear-gradient(180deg,#120804 0%,#3A160A 22%,#97341D 48%,#D05029 72%,#E98A5E 100%);justify-content:space-between}
+.hx-nav{position:relative;z-index:5;margin:1.25rem 1.25rem 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.55rem .55rem .55rem 1.4rem;border-radius:999px;background:rgba(253,244,237,.08);border:1px solid rgba(253,244,237,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hn-logo img{height:1.05rem;width:auto}
+.hn-links{display:flex;gap:.25rem}
+.hn-links a{font-size:.85rem;font-weight:500;color:rgba(253,244,237,.78);padding:.55rem .95rem;border-radius:999px;transition:background .25s,color .25s}
+.hn-links a:hover{background:rgba(253,244,237,.12);color:#fff}
+.hn-r{display:flex;justify-content:flex-end;align-items:center;gap:.5rem}
+.hn-ig{width:2.5rem;height:2.5rem;border-radius:999px;display:grid;place-items:center;color:#FDF4ED;transition:background .25s}
+.hn-ig:hover{background:rgba(253,244,237,.12)}
+.hn-ig svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.6}
+.hn-cta{background:#FDF4ED;color:#0E0603;font-weight:600;font-size:.85rem;padding:.75rem 1.3rem;border-radius:999px;transition:background .25s,transform .25s}
+.hn-cta:hover{background:#fff;transform:translateY(-1px)}
+.hx-nav .burger{display:none}
+.hx-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem 1.5rem 0;position:relative;z-index:2}
+.hx-eyebrow{display:flex;align-items:center;gap:.8rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(253,244,237,.75);margin:0}
+.hx-eyebrow i{width:4px;height:4px;border-radius:50%;background:var(--orange2)}
+.stage{position:relative;width:min(64vw,62rem);aspect-ratio:898/145;margin:max(10rem,13vw) 0 3vw}
+.big-logo{position:relative;z-index:3;margin:0}
+.big-logo img{width:100%;height:auto;filter:drop-shadow(0 18px 40px rgba(14,6,3,.45));opacity:0;transform:translateY(30px) scale(.96);transition:opacity 1.1s var(--xo),transform 1.4s var(--xo)}
+body.ready .big-logo img{opacity:1;transform:none}
+.pc{position:absolute;z-index:1;width:clamp(7rem,11vw,11.5rem);aspect-ratio:3/4;border-radius:1.25rem;overflow:hidden;box-shadow:0 30px 60px -24px rgba(14,6,3,.7);border:3px solid rgba(253,244,237,.9);opacity:0;transition:opacity .9s var(--xo),transform 1.4s var(--xo)}
+.pc img{width:100%;height:100%;object-fit:cover}
+.p1{left:1%;top:-92%;transform:rotate(-12deg) translateY(40px)}
+.p2{left:26%;top:-118%;transform:rotate(-5deg) translateY(40px);width:clamp(6rem,9vw,9.5rem)}
+.p3{right:26%;top:-122%;transform:rotate(6deg) translateY(40px);width:clamp(6rem,9vw,9.5rem)}
+.p4{right:0;top:-96%;transform:rotate(12deg) translateY(40px)}
+body.ready .pc{opacity:1}
+body.ready .p1{transform:rotate(-12deg);transition-delay:.35s}
+body.ready .p2{transform:rotate(-5deg);transition-delay:.45s}
+body.ready .p3{transform:rotate(6deg);transition-delay:.55s}
+body.ready .p4{transform:rotate(12deg);transition-delay:.5s}
+.pc:hover{transform:rotate(0) scale(1.06)!important;z-index:5;transition-delay:0s!important}
+.stage .pc{pointer-events:auto}
+.hx-line{font-weight:500;font-size:clamp(1.2rem,1.9vw,1.9rem);line-height:1.15;letter-spacing:-.025em;color:#FDF4ED;margin-top:1rem}
+.hx-line em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#0E0603;font-size:1.12em}
+.hx-line .l{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hx-line .l>span{display:block;transform:translateY(115%);opacity:0;transition:transform .9s var(--xo),opacity .9s var(--xo)}
+.hx-line .l:nth-child(1)>span{transition-delay:.4s}.hx-line .l:nth-child(2)>span{transition-delay:.5s}
+body.ready .hx-line .l>span{transform:none;opacity:1}
+.hx-ctas{display:flex;gap:.6rem;margin-top:1.8rem;flex-wrap:wrap;justify-content:center}
+.hb{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .25s,background .25s}
+.hb-main{background:#0E0603;color:#FDF4ED}
+.hb-main span{transition:transform .25s}.hb-main:hover span{transform:translateX(4px)}
+.hb-main:hover{transform:translateY(-2px)}
+.hb-ghost{background:rgba(253,244,237,.16);color:#0E0603;border:1px solid rgba(14,6,3,.15);backdrop-filter:blur(10px)}
+.hb-ghost:hover{background:rgba(253,244,237,.3)}
+.hx-foot{display:flex;justify-content:space-between;align-items:center;padding:0 2rem 1.6rem;position:relative;z-index:3}
+.hx-foot .hx-free{margin:0;background:rgba(14,6,3,.14);border-color:rgba(14,6,3,.14);color:#0E0603}
+.hx-scroll{display:flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#0E0603;opacity:.7}
+.hx-scroll b{width:1.4rem;height:2.2rem;border:1.5px solid currentColor;border-radius:999px;position:relative}
+.hx-scroll b::after{content:"";position:absolute;left:50%;top:.4rem;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wh 1.6s infinite}
+@keyframes wh{70%{transform:translateY(8px);opacity:0}100%{opacity:0}}
+@media (max-width:1024px){.hn-links{display:none}.hx-nav{grid-template-columns:1fr auto}}
+@media (max-width:768px){
+  .hx-nav{margin:.75rem .75rem 0;padding:.45rem .45rem .45rem 1.1rem}
+  .hn-ig,.hn-cta{display:none}
+  .hx-nav .burger{display:grid}
+  .hx-eyebrow{font-size:.62rem;gap:.5rem;letter-spacing:.12em}
+  .stage{width:86vw;margin:40vw 0 8vw}
+  .pc{width:5.6rem!important;border-width:2px;border-radius:.9rem}
+  .p1{left:4%;top:-215%}.p2,.p3{display:none}.p4{right:4%;top:-225%}
+  .hb-ghost{display:none}
+  .hx-line{font-size:1.15rem}
+  .hx-foot{padding:0 1rem 1rem}.hx-scroll{display:none}
+}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -592,39 +658,29 @@ body.ready .f3{transform:translateX(62%) rotate(10deg) scale(.9);transition-dela
 <div class="frame">
 <header class="hx" id="top">
   <div class="hx-plate" aria-hidden="true"><div class="hx-glow" id="heroPlate"></div></div>
-  <div class="fan" aria-hidden="true">
-    <figure class="fc f1"><img src="img/w7.webp" alt=""></figure>
-    <figure class="fc f3"><img src="img/cut3.webp" alt=""></figure>
-    <figure class="fc f2"><img src="img/cut1.webp" alt=""><figcaption><b>Mo</b><span>Fade + tekstura · 45 min</span></figcaption></figure>
+
+  <div class="hx-nav">
+    <a href="#top" class="hn-logo"><img src="img/logo-white.png" alt="barber.mo" width="898" height="145"></a>
+    <div class="hn-links"><a href="#rezerwacja">Rezerwacja</a><a href="#cennik">Cennik</a><a href="#barberzy">Barberzy</a><a href="#opinie">Opinie</a><a href="#dojazd">Dojazd</a></div>
+    <div class="hn-r"><a href="https://www.instagram.com/barb3r.mo" target="_blank" rel="noopener" class="hn-ig" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="#rezerwacja" class="hn-cta">Zarezerwuj</a><button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button></div>
   </div>
 
-  <div class="hx-head">
-    <div class="hx-l"><a href="#cennik">Cennik i usługi</a><a href="#barberzy">Barberzy</a></div>
-    <a href="#top" class="hx-brand"><img src="img/logo-white.png" alt="barber.mo" width="898" height="145"></a>
-    <div class="hx-r"><a href="#rezerwacja" class="hx-book">Zarezerwuj wizytę</a><button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button></div>
-  </div>
-
-  <h1 class="hx-title" id="heroTitle"><span class="w"><span>Wyjdź</span></span> <span class="w"><span>świeży</span></span></h1>
-
-  <div class="hx-bottom">
-    <div><a href="#rezerwacja" class="hx-free gl-in" style="--d:500ms"><i></i><span id="freeTag">Sprawdzam wolne terminy…</span></a><p class="hx-tag"><span class="l"><span>Wpadasz zwykły,</span></span><span class="l"><span>wychodzisz <em>mo.</em></span></span></p></div>
-    <div class="hx-cluster">
-      <div class="hx-slider gl-in" style="--d:650ms">
-        <div class="gcard" id="hxCard">
-          <img id="hxImg" src="img/cut3.webp" alt="">
-          <div><b id="hxBrand">Metamorfoza</b><span id="hxTitle">u Afarish · 130 zł</span><a href="#rezerwacja" id="hxCta">Zarezerwuj ten styl →</a></div>
-        </div>
-        <div class="dots" id="hxDots"><button class="on"><i></i></button><button><i></i></button><button><i></i></button></div>
-      </div>
-      <article class="gcard mem gl-in" style="--d:780ms">
-        <div class="mem-l">
-          <b>5.0</b>
-          <div class="avs"><i style="background:#D05029"></i><i style="background:#F0BE9B"></i><i style="background:#1A0F0A"></i><i style="background:#FDF4ED"></i></div>
-          <small>1012 opinii na Booksy</small>
-        </div>
-        <img src="img/cut1.webp" alt="Strzyżenie w barber.mo">
-      </article>
+  <div class="hx-center">
+    <p class="hx-eyebrow gl-in" style="--d:200ms"><span>Barbershop</span><i></i><span>Łódź, Górna</span><i></i><span>★ 5.0 · 1012 opinii</span></p>
+    <div class="stage">
+      <figure class="pc p1"><img src="img/w7.webp" alt=""></figure>
+      <figure class="pc p2"><img src="img/cut1.webp" alt=""></figure>
+      <figure class="pc p3"><img src="img/cut3.webp" alt=""></figure>
+      <figure class="pc p4"><img src="img/w13.webp" alt=""></figure>
+      <h1 class="big-logo"><img src="img/logo-white.png" alt="barber.mo, barber w Łodzi" width="898" height="145"></h1>
     </div>
+    <p class="hx-line"><span class="l"><span>Cięcia, o które ludzie pytają.</span></span><span class="l"><span>Termin klikasz w <em>30 sekund.</em></span></span></p>
+    <div class="hx-ctas gl-in" style="--d:700ms"><a href="#rezerwacja" class="hb hb-main">Zarezerwuj wizytę <span>→</span></a><a href="#cennik" class="hb hb-ghost">Cennik od 50 zł</a></div>
+  </div>
+
+  <div class="hx-foot gl-in" style="--d:900ms">
+    <a href="#rezerwacja" class="hx-free"><i></i><span id="freeTag">Sprawdzam wolne terminy…</span></a>
+    <span class="hx-scroll">Przewiń <b></b></span>
   </div>
 </header>
 </div>
@@ -898,14 +954,8 @@ const MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gr
 (function(){
   scrollTo(0,0);const L=$('#loader');let done=false;
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function go(){if(done)return;done=true;setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('ready');L.classList.add('out');setTimeout(()=>{L.remove();$('.fan').classList.add('float')},1900)},rm?200:1400)}
+  function go(){if(done)return;done=true;setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('ready');L.classList.add('out');setTimeout(()=>L.remove(),900)},rm?200:1400)}
   if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(go,2600);
-  const S=[{img:'img/cut3.webp',b:'Metamorfoza',t:'u Afarish · 130 zł',svc:'meta',bb:'afarish'},{img:'img/w7.webp',b:'Wzór freestyle',t:'u Adi · od 100 zł',svc:'cut',bb:'adi'},{img:'img/cut2.webp',b:'Fade + tekstura',t:'u Mo · 100 zł',svc:'cut',bb:'mo'}];
-  let i=0;const card=$('#hxCard'),dots=$$('#hxDots button');
-  function show(n){i=(n+S.length)%S.length;card.classList.add('swap');setTimeout(()=>{const s=S[i];$('#hxImg').src=s.img;$('#hxBrand').textContent=s.b;$('#hxTitle').textContent=s.t;card.classList.remove('swap')},320);dots.forEach((d,k)=>d.classList.toggle('on',k===i))}
-  let tm=setInterval(()=>document.body.classList.contains('ready')&&show(i+1),3800);
-  dots.forEach((d,k)=>d.onclick=()=>{clearInterval(tm);show(k);tm=setInterval(()=>show(i+1),3800)});
-  $('#hxCta').onclick=e=>{e.preventDefault();preset(S[i].svc,S[i].bb)};
   const M=$('#menu');const open=v=>{M.classList.toggle('on',v);M.setAttribute('aria-hidden',!v);document.body.style.overflow=v?'hidden':''};
   $('#burger').onclick=()=>open(true);$('#menuX').onclick=()=>open(false);$('.menu-bg').onclick=()=>open(false);
   $$('#menu a[href^="#"]').forEach(a=>a.addEventListener('click',()=>open(false)));
@@ -919,7 +969,7 @@ const MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gr
 /* nav + sticky cta + parallax */
 addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.toggle('s',y>innerHeight*.85);
  const bk=$('#rezerwacja').getBoundingClientRect();$('#mcta').classList.toggle('on',y>innerHeight*.8&&!(bk.top<innerHeight&&bk.bottom>0));
- {const r=$('#top').getBoundingClientRect();if(r.bottom>0)$('#heroPlate').style.transform=`translateY(${(Math.min(1,Math.max(0,-r.top/r.height))*12).toFixed(2)}%)`;$('.fan').style.marginTop=(Math.max(0,-r.top)*-.18)+'px';}
+ {const r=$('#top').getBoundingClientRect();if(r.bottom>0)$('.stage').style.transform=`translateY(${Math.max(0,-r.top)*-.12}px)`;}
  railMove();},{passive:true});
 
 /* reveal */
