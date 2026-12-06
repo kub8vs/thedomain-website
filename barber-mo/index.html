@@ -534,6 +534,37 @@ body.ready .gl-in{opacity:1;transform:none}
   .menu-in{padding:1.75rem 1.75rem}
 }
 
+/* ===== v4 hero: brand gradient + photo fan ===== */
+.hx{background:linear-gradient(180deg,#120804 0%,#3A160A 18%,#97341D 38%,#D05029 58%,#E98A5E 78%,#F4CFB3 100%)}
+.hx-plate::after{display:none}
+.hx-glow{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 50% 58%,rgba(255,170,120,.35),transparent 70%);will-change:transform}
+.hx-title{color:#FDF4ED;position:relative;z-index:2;text-align:center;margin-left:0;padding-left:0;padding-right:0}
+.hx-tag{color:#0E0603}
+.hx-tag em{color:#FDF4ED}
+.hx-free{background:rgba(14,6,3,.12);border-color:rgba(14,6,3,.15);color:#0E0603}
+.gcard{background:rgba(253,244,237,.28);border-color:rgba(253,244,237,.45);color:#0E0603;box-shadow:0 20px 50px -24px rgba(14,6,3,.45)}
+#hxCard a{color:#0E0603}
+.dots i{background:rgba(14,6,3,.25)}.dots .on i{background:#0E0603}
+.avs i{border-color:rgba(253,244,237,.8)}
+.hx-bottom{position:relative;z-index:3}
+.fan{position:absolute;left:50%;top:56%;width:15rem;aspect-ratio:3/4;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.fc{position:absolute;inset:0;border-radius:1.5rem;overflow:hidden;box-shadow:0 40px 80px -30px rgba(14,6,3,.7);opacity:0;transition:transform 1.3s var(--xo),opacity .8s var(--xo)}
+.fc img{width:100%;height:100%;object-fit:cover}
+.fc figcaption{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;border-radius:.75rem;background:rgba(14,6,3,.45);backdrop-filter:blur(10px);color:#fff;padding:.5rem .75rem;display:flex;flex-direction:column;font-size:.8rem}
+.fc figcaption span{font-size:.66rem;opacity:.8}
+.fc.f1,.fc.f2,.fc.f3{transform:translateY(40px) scale(.9)}
+body.ready .fc{opacity:1}
+body.ready .f2{transform:rotate(-3deg);transition-delay:.25s}
+body.ready .f1{transform:translateX(-62%) rotate(-12deg) scale(.9);transition-delay:.4s}
+body.ready .f3{transform:translateX(62%) rotate(10deg) scale(.9);transition-delay:.5s}
+.fan.float{animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translate(-50%,calc(-50% - 10px))}}
+@media (max-width:768px){
+  .hx-title{font-size:16vw;text-align:left;padding:2rem 1.5rem 0}
+  .fan{width:9.5rem;top:52%;left:58%}
+  .fc figcaption{display:none}
+  .hx-bottom{gap:1rem}
+}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -560,7 +591,12 @@ body.ready .gl-in{opacity:1;transform:none}
 
 <div class="frame">
 <header class="hx" id="top">
-  <div class="hx-plate"><div class="hx-in" id="heroPlate"><img src="img/cut2.webp" alt="Barber przy pracy w barber.mo" id="heroImg" fetchpriority="high"></div></div>
+  <div class="hx-plate" aria-hidden="true"><div class="hx-glow" id="heroPlate"></div></div>
+  <div class="fan" aria-hidden="true">
+    <figure class="fc f1"><img src="img/w7.webp" alt=""></figure>
+    <figure class="fc f3"><img src="img/cut3.webp" alt=""></figure>
+    <figure class="fc f2"><img src="img/cut1.webp" alt=""><figcaption><b>Mo</b><span>Fade + tekstura · 45 min</span></figcaption></figure>
+  </div>
 
   <div class="hx-head">
     <div class="hx-l"><a href="#cennik">Cennik i usługi</a><a href="#barberzy">Barberzy</a></div>
@@ -862,7 +898,7 @@ const MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gr
 (function(){
   scrollTo(0,0);const L=$('#loader');let done=false;
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function go(){if(done)return;done=true;setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('ready');L.classList.add('out');setTimeout(()=>L.remove(),900)},rm?200:1400)}
+  function go(){if(done)return;done=true;setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('ready');L.classList.add('out');setTimeout(()=>{L.remove();$('.fan').classList.add('float')},1900)},rm?200:1400)}
   if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(go,2600);
   const S=[{img:'img/cut3.webp',b:'Metamorfoza',t:'u Afarish · 130 zł',svc:'meta',bb:'afarish'},{img:'img/w7.webp',b:'Wzór freestyle',t:'u Adi · od 100 zł',svc:'cut',bb:'adi'},{img:'img/cut2.webp',b:'Fade + tekstura',t:'u Mo · 100 zł',svc:'cut',bb:'mo'}];
   let i=0;const card=$('#hxCard'),dots=$$('#hxDots button');
@@ -883,7 +919,7 @@ const MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gr
 /* nav + sticky cta + parallax */
 addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.toggle('s',y>innerHeight*.85);
  const bk=$('#rezerwacja').getBoundingClientRect();$('#mcta').classList.toggle('on',y>innerHeight*.8&&!(bk.top<innerHeight&&bk.bottom>0));
- {const r=$('#top').getBoundingClientRect();if(r.bottom>0)$('#heroPlate').style.transform=`translateY(${(Math.min(1,Math.max(0,-r.top/r.height))*12).toFixed(2)}%)`;}
+ {const r=$('#top').getBoundingClientRect();if(r.bottom>0)$('#heroPlate').style.transform=`translateY(${(Math.min(1,Math.max(0,-r.top/r.height))*12).toFixed(2)}%)`;$('.fan').style.marginTop=(Math.max(0,-r.top)*-.18)+'px';}
  railMove();},{passive:true});
 
 /* reveal */
