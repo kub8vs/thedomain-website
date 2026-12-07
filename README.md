@@ -16,7 +16,7 @@ i wejść na http://localhost:8000. Nadaje się od razu na GitHub Pages, Netlify
 
 - `index.html`: gotowa strona (generowana, nie edytować ręcznie)
 - `assets/runtime.js`: mały silnik, który montuje szablon strony
-- `assets/img/`: screeny realizacji (Himera, Adriatico, Tirenders)
+- `assets/video/`: filmy realizacji (przewijanie stron Himera, 2Real z rezerwacją, koncept InPost): mp4 + webm + poster, ładowane dopiero przy sekcji Realizacje
 - `src/build.py`, `src/figs.py`: treść i układ scen
 - `src/style.css`, `src/logic.js`: style i logika (scroll, kropki, autoplay)
 - `src/site.js`, `src/booking.html`: menu z sekcjami i okno „Dostań darmowy mockup Twojej marki” z kalendarzem Cal.com (cal.com/jakub-zimnicki-dusys3/the-domain: wolne terminy z Google Calendar, link do Meet)

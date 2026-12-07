@@ -160,18 +160,23 @@ def tagp(t):
 
 
 cal = ''.join(f'<span style="height: 26px; border-radius: 6px; background: {"#F3F2EE" if d == 17 else "#1A1A19"}; color: {"#0B0B0B" if d == 17 else ("#5D5C58" if d in (3, 4, 10, 11, 24, 25) else "#C9C7C1")}; font-size: 10.5px; display: flex; align-items: center; justify-content: center{"; animation: td-pulse 1.6s ease-in-out infinite" if d == 17 else ""}">{d}</span>' for d in range(1, 29))
-def shot(n, url):
+def shot(name, url, label):
+    # screen-recorded scroll film of the real site: muted loop, poster first, sources set lazily by site.js
+    v = f'assets/video/{name}'
     return (f'<div style="position: absolute; inset: 0; background: #0B0B0B">'
             f'<div style="height: 26px; display: flex; align-items: center; gap: 5px; padding: 0 12px; background: #161616; border-bottom: 1px solid rgba(243,242,238,.08)"><i style="width: 7px; height: 7px; border-radius: 50%; background: #3A3A38"></i><i style="width: 7px; height: 7px; border-radius: 50%; background: #3A3A38"></i><i style="width: 7px; height: 7px; border-radius: 50%; background: #3A3A38"></i><span class="mono" style="margin: 0 auto; font-size: 8.5px; letter-spacing: .04em; text-transform: none; color: #9C9B96">{url}</span><span style="width: 33px"></span></div>'
-            f'<img src="@@PROJ{n}@@" alt="Zrzut ekranu projektu {url}" style="display: block; width: 100%; height: calc(100% - 27px); object-fit: cover; object-position: 50% 0" class="pj-img"></div>')
+            f'<video class="pj-img pj-vid" muted loop playsinline preload="none" poster="{v}.jpg" aria-label="Film: przewijanie strony {label}" style="display: block; width: 100%; height: calc(100% - 27px); object-fit: cover; object-position: 50% 0">'
+            f'<source data-src="{v}.webm" type="video/webm"><source data-src="{v}.mp4" type="video/mp4"></video></div>')
 
 
-VIS = [shot(1, 'Himera · sklep'), shot(2, 'Adriatico · sala weselna'), shot(3, 'Tirenders · rezerwacje')]
-PROJ = [('Himera', 'Sklep z merchem · produkty w 3D', ['Design sklepu', 'Modele 3D', 'Kod', 'Motion']),
-        ('Adriatico', 'Strona sali weselnej i bankietowej', ['Strona', 'Sale i menu', 'Galeria', 'Kontakt']),
-        ('Tirenders', 'System rezerwacji z płatnościami', ['Kalendarz', 'Płatności BLIK i karta', 'PL / EN'])]
+VIS = [shot('himera', 'himera-store.vercel.app', 'sklepu Himera'),
+       shot('2real', '2realsimracing.com', '2Real Simracing z systemem rezerwacji'),
+       shot('inpost', 'inpost · koncept', 'koncepcyjnej InPost')]
+PROJ = [('Himera', 'Sklep z merchem · showroom produktów', ['Design sklepu', 'Shopify', 'Kod', 'Motion'], 'realizacja'),
+        ('2Real Simracing', 'Strona i system rezerwacji z płatnościami', ['Rezerwacje online', 'Płatności', 'Panel recepcji'], 'realizacja'),
+        ('InPost', 'Koncept strony · Paczkomat najbliżej Ciebie', ['Koncept', 'Film na scrollu', 'Mapa', 'Aplikacja'], 'koncept')]
 cards, nums = [], []
-for i, (t, cat, tags) in enumerate(PROJ):
+for i, (t, cat, tags, st) in enumerate(PROJ):
     a = .05 + i * .27
     na = .05 + (i + 1) * .27
     back = f'{J(na, na + .14)}' if i < 2 else '--a: 8; --b: 9'
@@ -181,7 +186,7 @@ for i, (t, cat, tags) in enumerate(PROJ):
 <i class="pj-sh" aria-hidden="true"></i>
 <div class="pv" style="position: absolute; left: 0; right: 0; top: 0; height: 300px; border-bottom: 1px solid rgba(243,242,238,.1)">{VIS[i]}</div>
 <div class="pt pj-txt" style="position: absolute; left: 24px; right: 24px; top: 314px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 21px; font-weight: 600; letter-spacing: -.02em">{t}</span><span class="mono" style="font-size: 9.5px; color: #9C9B96; white-space: nowrap">0{i + 1} · w toku</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 21px; font-weight: 600; letter-spacing: -.02em">{t}</span><span class="mono" style="font-size: 9.5px; color: #9C9B96; white-space: nowrap">0{i + 1} · {st}</span></div>
 <p style="margin: 3px 0 10px; font-size: 13px; color: #9C9B96">{cat}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">{"".join(tagp(x) for x in tags)}</div>
 </div></div></div></div>''')
@@ -483,7 +488,7 @@ final = f'''<section class="sc" data-sec="@@IDX@@" data-name="Kontakt" aria-labe
 </div>
 <footer style="margin-top: calc(var(--vh) * .2); width: min(780px, 100%); font-size: 13px; color: #C9C7C1; line-height: 1.6; background: rgba(11,11,11,.82); border: 1px solid rgba(243,242,238,.1); border-radius: 18px; padding: 20px 22px; box-sizing: border-box">
 <p style="margin: 0; color: #F3F2EE; font-weight: 600">© 2026 The Domain · CEO Jakub (aixkuba)</p>
-<p style="margin: 6px 0 0">Projekty oznaczone „w toku” są w budowie. Liczby na wykresach to przykładowe dane, nie wyniki klientów.</p>
+<p style="margin: 6px 0 0">Projekt oznaczony „koncept” to nasza propozycja, niezamówiona przez markę. Liczby na wykresach to przykładowe dane, nie wyniki klientów.</p>
 <div class="foot" style="margin-top: 16px; align-items: center; font-size: 13.5px">
 <span style="display: flex; flex-wrap: wrap; gap: 16px"><a href="https://instagram.com/aixkuba" target="_blank" rel="noopener" style="color: #F3F2EE">Instagram @aixkuba</a><a href="mailto:kub.mktg@gmail.com" style="color: #F3F2EE">E-mail</a></span>
 <span style="display: flex; align-items: center; gap: 10px"><span style="color: #F3F2EE">kub.mktg@gmail.com</span><button type="button" onClick="{{{{copyMail}}}}" style="font-size: 12px; font-weight: 600; background: #F3F2EE; color: #0B0B0B; border: 0; border-radius: 14px; padding: 6px 12px; cursor: pointer">{{{{copyLabel}}}}</button></span>
