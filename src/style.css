@@ -215,3 +215,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #F3F2EE;outline-offset:3p
 .bk-note a{color:#C9C7C1}
 /* ---- long CTA label on phones ---- */
 @media (max-width:480px){a.btn-w[data-book]{max-width:calc(100vw - 32px);font-size:13.5px!important;gap:8px!important;padding-left:16px!important;white-space:normal!important;line-height:1.2;text-align:left}a.btn-w[data-book] span{white-space:normal!important}a.btn-w[data-book] > span:last-child{flex:none}}
+
+/* ---- project preview opens the real site ---- */
+.pj-go{display:block;cursor:pointer}
+.pj-open{position:absolute;z-index:4;right:12px;bottom:12px;font-size:10px;letter-spacing:.06em;padding:8px 12px;border-radius:20px;background:rgba(11,11,11,.72);border:1px solid rgba(243,242,238,.22);color:#F3F2EE;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,color .25s,transform .25s}
+.pj-go:hover .pj-open,.pj-go:focus-visible .pj-open{background:#F3F2EE;color:#0B0B0B;transform:translateY(-2px)}
+.pj-go:focus-visible{outline:2px solid #F3F2EE;outline-offset:-2px}
