@@ -172,6 +172,7 @@ def shot(name, url, label):
 VIS = [shot('himera', 'himera-store.vercel.app', 'sklepu Himera'),
        shot('2real', '2realsimracing.com', '2Real Simracing z systemem rezerwacji'),
        shot('inpost', 'inpost · koncept', 'koncepcyjnej InPost')]
+LINKS = ['https://himera-store.vercel.app', 'https://2realsimracing.com', '/koncepty/inpost/']
 PROJ = [('Himera', 'Sklep z merchem · showroom produktów', ['Design sklepu', 'Shopify', 'Kod', 'Motion'], 'realizacja'),
         ('2Real Simracing', 'Strona i system rezerwacji z płatnościami', ['Rezerwacje online', 'Płatności', 'Panel recepcji'], 'realizacja'),
         ('InPost', 'Koncept strony · Paczkomat najbliżej Ciebie', ['Koncept', 'Film na scrollu', 'Mapa', 'Aplikacja'], 'koncept')]
@@ -184,7 +185,7 @@ for i, (t, cat, tags, st) in enumerate(PROJ):
 <div class="kc pj-out" style="{back}; position: absolute; inset: 0">
 <div class="card pj-card" style="position: absolute; inset: 0; overflow: hidden; background: #101010; border-radius: 22px">
 <i class="pj-sh" aria-hidden="true"></i>
-<div class="pv" style="position: absolute; left: 0; right: 0; top: 0; height: 300px; border-bottom: 1px solid rgba(243,242,238,.1)">{VIS[i]}</div>
+<a class="pv pj-go" href="{LINKS[i]}" target="_blank" rel="noopener" aria-label="Otwórz stronę {t} w nowej karcie" style="position: absolute; left: 0; right: 0; top: 0; height: 300px; border-bottom: 1px solid rgba(243,242,238,.1); color: inherit">{VIS[i]}<span class="pj-open mono">Przewiń sam ↗</span></a>
 <div class="pt pj-txt" style="position: absolute; left: 24px; right: 24px; top: 314px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 21px; font-weight: 600; letter-spacing: -.02em">{t}</span><span class="mono" style="font-size: 9.5px; color: #9C9B96; white-space: nowrap">0{i + 1} · {st}</span></div>
 <p style="margin: 3px 0 10px; font-size: 13px; color: #9C9B96">{cat}</p>

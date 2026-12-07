@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InPost · Paczka bez czekania (koncept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFCD00;--ink:#0F0F10;--g:#18181A;--mute:#8A8A8E;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.045em;margin:0;font-weight:800}
+a{color:inherit;text-decoration:none}
+.y{color:var(--y)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.wm{display:block;height:30px;width:auto}
+
+/* loader */
+#ld{position:fixed;inset:0;z-index:100;background:var(--y);display:grid;place-items:center;transition:transform 1.1s cubic-bezier(.8,0,.15,1)}
+#ld.up{transform:translateY(-101%)}
+#ld .lg{height:clamp(54px,9vw,110px);opacity:0;transform:translateY(24px);animation:lu .9s .15s cubic-bezier(.2,.8,.2,1) forwards}
+#ld .mono{position:absolute;bottom:9vh;left:0;right:0;text-align:center;color:#111}
+@keyframes lu{to{opacity:1;transform:none}}
+
+/* nav */
+nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(16px,3vw,40px);transition:background .4s}
+nav.sc{background:rgba(15,15,16,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.nl{display:flex;gap:30px;font-size:14px;font-weight:500;color:#cfcfcf}
+.nl a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:30px;background:var(--y);color:#111;font-weight:700;font-size:14.5px;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* film */
+#film{height:1000vh;position:relative}
+#film .st{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#film .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 26%,transparent 55%,rgba(0,0,0,.78)),linear-gradient(90deg,rgba(0,0,0,.45),transparent 55%);pointer-events:none}
+.cap{position:absolute;left:clamp(16px,5vw,80px);bottom:15vh;max-width:min(880px,92vw);opacity:0;pointer-events:none}
+.cap.on{pointer-events:auto}
+.cap .mono{color:var(--y);margin-bottom:18px;display:block}
+.cap h1,.cap h2{font-size:clamp(52px,8.6vw,146px);line-height:.9}
+.cap .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.cap .ln>span{display:block;will-change:transform}
+.cap p{margin:22px 0 0;font-size:clamp(16px,1.35vw,19px);color:#dcdcdc;max-width:440px;line-height:1.5}
+.cap .row{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+/* chapter rail */
+.chap{position:absolute;left:clamp(16px,5vw,80px);right:clamp(16px,5vw,80px);bottom:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chap div{color:rgba(255,255,255,.45);transition:color .4s}
+.chap div.on{color:#fff}
+.chap i{display:block;height:2px;background:rgba(255,255,255,.18);margin-bottom:10px;overflow:hidden}
+.chap i b{display:block;height:100%;background:var(--y);transform-origin:0 50%;transform:scaleX(0)}
+.stamp{position:absolute;right:clamp(16px,5vw,80px);top:96px;text-align:right;color:rgba(255,255,255,.75);line-height:1.8}
+.stamp b{color:var(--y);font-weight:500}
+
+/* intro statement */
+#st{padding:22vh clamp(16px,6vw,110px) 18vh;max-width:1400px}
+#st p{font:700 clamp(32px,4.4vw,68px)/1.06 "Inter Tight";letter-spacing:-.04em;margin:0}
+#st p span{color:rgba(255,255,255,.16);transition:color .25s}
+#st p span.on{color:#fff}
+#st p span.on.k{color:var(--y)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12vh;border-top:1px solid var(--line)}
+.facts div{padding:26px 24px 0 0}
+.facts b{display:block;font:800 clamp(34px,3.6vw,54px)/1 "Inter Tight";letter-spacing:-.04em}
+.facts span{display:block;margin-top:10px;color:var(--mute);font-size:14.5px;max-width:260px;line-height:1.45}
+
+/* app section */
+#how{position:relative;height:520vh;background:#F2F1EE;color:#111}
+#how .st{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 clamp(16px,7vw,130px);gap:6vw;overflow:hidden}
+.ey{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;color:#6b6b6b}
+.ey::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--y)}
+.steps{position:relative;height:330px}
+.step{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.step.on{opacity:1;transform:none}
+.step .mono{color:#8a8a8a}
+.step h3{font-size:clamp(44px,5vw,80px);line-height:.92;margin:14px 0 0}
+.step p{color:#555;font-size:17px;max-width:420px;line-height:1.55;margin:20px 0 0}
+.prog{display:flex;gap:8px;margin-top:26px}
+.prog i{width:46px;height:3px;background:rgba(0,0,0,.1);overflow:hidden;border-radius:2px}
+.prog b{display:block;height:100%;background:#111;transform-origin:0 50%;transform:scaleX(0)}
+
+/* iPhone */
+.iph{position:relative;width:322px;height:664px;border-radius:58px;padding:5px;background:linear-gradient(140deg,#d7d8da 0%,#8e9094 18%,#f4f4f5 38%,#6f7276 62%,#c4c6c9 82%,#7d8084 100%);box-shadow:0 0 0 1px rgba(0,0,0,.25),inset 0 0 1px 1px rgba(255,255,255,.6),0 60px 90px -30px rgba(0,0,0,.45),0 30px 50px -25px rgba(0,0,0,.35);will-change:transform}
+.iph .bz{position:absolute;inset:5px;border-radius:53px;background:#050505;padding:9px}
+.iph .scr{position:relative;width:100%;height:100%;border-radius:45px;overflow:hidden;clip-path:inset(0 round 45px);background:#fff;color:#111;font-family:Inter,system-ui,sans-serif}
+.iph .isl{position:absolute;left:50%;top:11px;width:98px;height:29px;margin-left:-49px;border-radius:20px;background:#000;z-index:20}
+.iph .isl::after{content:"";position:absolute;right:12px;top:9px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a55,#0a0d14 60%)}
+.iph .glare{position:absolute;inset:0;border-radius:45px;background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 28%,transparent 42%);pointer-events:none;z-index:30}
+.btnS{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#6d7074,#c9cbce,#7a7d81)}
+.sb{position:absolute;left:0;right:0;top:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0 34px;font:600 15px/1 Inter;z-index:15}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.hi{position:absolute;bottom:8px;left:50%;width:124px;height:5px;margin-left:-62px;border-radius:3px;background:#111;z-index:15}
+.view{position:absolute;inset:0;padding-top:52px;background:#fff;transition:transform .6s cubic-bezier(.3,.8,.2,1),filter .6s}
+.view.off-r{transform:translateX(100%)}
+.view.off-l{transform:translateX(-28%);filter:brightness(.92)}
+.tb{position:absolute;left:0;right:0;bottom:0;height:82px;border-top:1px solid #ececec;background:rgba(255,255,255,.94);display:grid;grid-template-columns:repeat(4,1fr);padding-top:9px;z-index:12}
+.tb div{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 10px Inter;color:#9a9a9a}
+.tb div.on{color:#111}
+.tb svg{width:24px;height:24px}
+.pad{padding:0 18px}
+.lt{font:800 30px/1 "Inter Tight";letter-spacing:-.03em;margin:10px 0 14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#F1F1F1;border-radius:10px;padding:3px;font:600 13px Inter;text-align:center;margin-bottom:16px}
+.seg span{padding:7px 0;border-radius:8px;color:#777}
+.seg span.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pc{position:relative;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px;border-radius:16px;background:#fff;box-shadow:0 1px 0 #eee,0 4px 16px rgba(0,0,0,.06);border:1px solid #f0f0f0;margin-bottom:10px;overflow:hidden}
+.pc .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 15px "Inter Tight"}
+.pc .t{font:700 15px Inter;display:flex;justify-content:space-between}
+.pc .t small{font:500 11.5px Inter;color:#9a9a9a}
+.pc .s{display:flex;align-items:center;gap:6px;font:600 12.5px Inter;margin-top:4px}
+.pc .s i{width:7px;height:7px;border-radius:50%}
+.pc .m{font:500 12px Inter;color:#8a8a8a;margin-top:3px}
+.rip{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.12);transform:scale(0);opacity:0;pointer-events:none}
+.finger{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(17,17,17,.18);border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:25;opacity:0;pointer-events:none;transition:opacity .3s}
+.nb{display:flex;align-items:center;gap:6px;font:600 15px Inter;padding:6px 14px 0;color:#111}
+.dmap{height:140px;margin:12px 18px 0;border-radius:16px;overflow:hidden;position:relative;background:#EDEBE6}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%}
+.code{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:12px 18px 0;padding:14px;border-radius:16px;background:#111;color:#fff}
+.code .k{font:800 30px/1 "Inter Tight";letter-spacing:.04em;color:var(--y);margin-top:4px}
+.code .l{font:500 11px Inter;color:#aaa}
+.qr{width:62px;height:62px;background:#fff;border-radius:6px;padding:5px;display:grid;grid-template-columns:repeat(11,1fr);gap:0}
+.qr i{background:#111}.qr i.w{background:#fff}
+.trk{margin:14px 18px 0;padding-left:20px;position:relative}
+.trk::before{content:"";position:absolute;left:5px;top:6px;bottom:10px;width:2px;background:#e6e6e6}
+.trk div{position:relative;font:600 13px Inter;padding-bottom:12px}
+.trk div::before{content:"";position:absolute;left:-20px;top:3px;width:12px;height:12px;border-radius:50%;background:#e2e2e2;border:2px solid #fff;box-sizing:border-box}
+.trk div.ok::before{background:#111}
+.trk div.now::before{background:var(--y);box-shadow:0 0 0 4px rgba(255,205,0,.25)}
+.trk small{display:block;font:500 11.5px Inter;color:#9a9a9a;margin-top:2px}
+.near{margin:8px 18px 0;padding:14px;border-radius:16px;background:#FFF7D1;font:600 13px Inter;display:flex;gap:10px;align-items:center}
+.near i{width:9px;height:9px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 4px rgba(29,185,84,.2)}
+.lk{margin:14px 18px 0;padding:14px;border-radius:16px;border:1px solid #eee}
+.lk .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px}
+.lk .grid i{height:20px;border-radius:3px;background:#EFEFEF}
+.lk .grid i.t{background:#111;transition:background .3s}
+.lk .grid i.t.op{background:var(--y)}
+.sl{position:absolute;left:18px;right:18px;bottom:104px;height:62px;border-radius:31px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font:600 14px Inter;overflow:hidden}
+.sl .fill{position:absolute;left:0;top:0;bottom:0;background:var(--y);border-radius:31px;width:62px}
+.sl .th{position:absolute;left:4px;top:4px;width:54px;height:54px;border-radius:50%;background:var(--y);display:grid;place-items:center;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sl span{position:relative;z-index:1;transition:opacity .3s}
+.done{position:absolute;inset:52px 0 0;background:var(--y);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 26px;opacity:0;transform:scale(1.04);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);z-index:11}
+.done.on{opacity:1;transform:none}
+.done .ck{width:78px;height:78px;border-radius:50%;background:#111;display:grid;place-items:center;margin-bottom:20px}
+.done h4{font:800 28px/1 "Inter Tight";letter-spacing:-.03em;margin:0}
+.done p{font:500 14px/1.45 Inter;margin:10px 0 0;color:#3d3500}
+.done .no{font:800 84px/1 "Inter Tight";letter-spacing:-.05em;margin-top:18px}
+
+/* weather rail */
+#wx{height:340vh;position:relative}
+#wx .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+#wx .head{padding:0 clamp(16px,6vw,110px);margin-bottom:34px}
+#wx h2{font-size:clamp(44px,5.4vw,88px);line-height:.92}
+.rail{display:flex;gap:22px;padding-left:clamp(16px,6vw,110px);will-change:transform}
+.pane{flex:none;width:min(460px,76vw);aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative}
+.pane img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.pane::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65))}
+.pane .cp{position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;align-items:end;z-index:2}
+.pane .cp h3{font-size:42px}
+.pane .cp .mono{color:#ddd}
+
+/* route map */
+#map{height:300vh;position:relative}
+#map .st{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;padding:0 clamp(16px,6vw,110px);gap:30px}
+#map h2{font-size:clamp(46px,5.6vw,90px);line-height:.92}
+#map p{color:#bdbdbd;font-size:17px;max-width:420px;line-height:1.55;margin:22px 0 0}
+.evs{margin-top:34px;border-top:1px solid var(--line)}
+.evs div{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);color:rgba(255,255,255,.3);transition:color .4s}
+.evs div.on{color:#fff}
+.evs div.on .mono{color:var(--y)}
+.evs .mono{color:rgba(255,255,255,.3);padding-top:3px}
+#pl{width:100%;height:84vh}
+
+/* app cta */
+#app{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+#app .ph{position:relative;overflow:hidden}
+#app .ph img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;will-change:transform}
+#app .tx{padding:16vh clamp(16px,6vw,100px);display:flex;flex-direction:column;justify-content:center;background:var(--y);color:#111}
+#app h2{font-size:clamp(46px,5.6vw,92px);line-height:.92}
+#app p{font-size:18px;max-width:440px;line-height:1.5;margin:22px 0 30px}
+.stores{display:flex;gap:10px;flex-wrap:wrap}
+.store{height:54px;padding:0 18px;border-radius:14px;background:#111;color:#fff;display:flex;align-items:center;gap:10px;font-weight:600}
+.store small{display:block;font-size:10px;opacity:.7;font-weight:500}
+
+footer{padding:20vh clamp(16px,6vw,110px) 40px;position:relative;overflow:hidden}
+footer .big{font:800 clamp(80px,17vw,300px)/.9 "Inter Tight";letter-spacing:-.07em;overflow:hidden;padding-bottom:.12em}
+footer .big span{display:inline-block;transform:translateY(100%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+footer.in .big span{transform:none}
+footer .row{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:50px;flex-wrap:wrap}
+.disc{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+
+@media (max-width:900px){
+  .nl{display:none}
+  .wm{height:24px}
+  .cap{bottom:17vh}
+  .chap{grid-template-columns:repeat(4,1fr);bottom:22px}
+  .chap .mono{font-size:9px}
+  .stamp{top:84px}
+  .facts{grid-template-columns:1fr}
+  #how .st{grid-template-columns:1fr;justify-items:center;align-content:center;gap:18px;padding-top:70px}
+  #how .txt{width:100%}
+  .steps{height:120px}
+  .step h3{font-size:36px}
+  .step p{display:none}
+  .prog{margin-top:8px}
+  .iph{transform-origin:50% 0;}
+  #map .st{grid-template-columns:1fr;align-content:center;gap:0}
+  #map p{display:none}
+  .evs{margin-top:16px}
+  .evs div{padding:9px 0;font-size:13px}
+  #pl{height:42vh;order:-1}
+  #app{grid-template-columns:1fr}
+  #app .ph{height:60vh}
+}
+</style>
+</head>
+<body>
+<div id="ld"><img class="lg" src="/koncepty/inpost/a/83701fefcb69.png" alt="InPost"><div class="mono">Otwieram skrytkę</div></div>
+
+<nav id="nav"><a href="#"><img class="wm" src="/koncepty/inpost/a/bd0551389348.png" alt="InPost"></a>
+<div class="nl"><a href="#how">Aplikacja</a><a href="#wx">Paczkomaty</a><a href="#map">Śledzenie</a><a href="#app">Nadaj</a></div>
+<a class="btn" href="#app">Nadaj paczkę →</a></nav>
+
+<section id="film"><div class="st">
+<canvas id="cv"></canvas><div class="shade"></div>
+<div class="stamp mono" id="stamp">Warszawa, Mokotów<br><b id="clk">03:12:04</b> · 8°C · deszcz</div>
+<div class="cap" data-a="0" data-b=".2"><span class="mono">01 / Miasto</span><h1><span class="ln"><span>Miasto śpi.</span></span><span class="ln"><span class="y">Paczkomat nie.</span></span></h1><p>Trzecia w nocy, deszcz, pusta ulica. Twoja paczka i tak czeka.</p></div>
+<div class="cap" data-a=".25" data-b=".45"><span class="mono">02 / Skrytka</span><h2><span class="ln"><span>Jedno kliknięcie.</span></span><span class="ln"><span class="y">Skrytka 48 otwarta.</span></span></h2><p>Bez kodu na ekranie, bez szukania kartki. Drzwiczki otwierają się, zanim dojdziesz.</p></div>
+<div class="cap" data-a=".5" data-b=".7"><span class="mono">03 / Odbiór</span><h2><span class="ln"><span>10 sekund.</span></span><span class="ln"><span class="y">Tyle to trwa.</span></span></h2><p>Wyciągasz paczkę i wracasz do domu. Żadnej kolejki, żadnego kuriera pod drzwiami.</p></div>
+<div class="cap" data-a=".76" data-b="1.01"><span class="mono">04 / InPost</span><h2><span class="ln"><span>Paczka.</span></span><span class="ln"><span class="y">Bez czekania.</span></span></h2><p>Ponad 25 000 Paczkomatów w całej Polsce. Otwarte całą dobę.</p><div class="row"><a class="btn" href="#app">Znajdź Paczkomat</a><a class="btn o" href="#how">Zobacz aplikację</a></div></div>
+<div class="chap mono"><div><i><b></b></i>01 Miasto</div><div><i><b></b></i>02 Skrytka</div><div><i><b></b></i>03 Odbiór</div><div><i><b></b></i>04 InPost</div></div>
+</div></section>
+
+<section id="st">
+<p id="stp">Każdego dnia miliony paczek trafiają do ponad 25 000 Paczkomatów. Bez kuriera, bez awizo i bez czekania pod drzwiami. Otwarte całą dobę, siedem dni w tygodniu.</p>
+<div class="facts"><div><b>25 000+</b><span>Paczkomatów w miastach i na wsiach</span></div><div><b>24/7</b><span>Bez godzin otwarcia, świąt i przerw</span></div><div><b>7 min</b><span>Średnio pieszo od domu do najbliższego</span></div></div>
+</section>
+
+<section id="how"><div class="st">
+<div class="txt"><div class="ey mono">Aplikacja InPost Mobile</div>
+<div class="steps">
+<div class="step on"><span class="mono">01 · Przesyłki</span><h3>Wszystkie paczki<br>w jednym miejscu.</h3><p>Zalando, Allegro, zwroty i nadania. Widzisz, co jedzie, co czeka i ile masz czasu na odbiór.</p></div>
+<div class="step"><span class="mono">02 · Śledzenie</span><h3>Wiesz, gdzie jest.<br>Co do minuty.</h3><p>Od nadania po sortownię i Paczkomat. Kod odbioru i mapa są pod ręką, zanim przyjdzie SMS.</p></div>
+<div class="step"><span class="mono">03 · Otwórz zdalnie</span><h3>Przesuń palcem.<br>Skrytka otwarta.</h3><p>Stajesz przy Paczkomacie, przesuwasz suwak i drzwiczki odskakują. Ekran Paczkomatu nie jest potrzebny.</p></div>
+</div>
+<div class="prog"><i><b id="p0"></b></i><i><b id="p1"></b></i><i><b id="p2"></b></i></div>
+</div>
+
+<div class="iph" id="iph">
+<i class="btnS" style="left:-3px;top:118px;height:30px"></i><i class="btnS" style="left:-3px;top:170px;height:58px"></i><i class="btnS" style="left:-3px;top:240px;height:58px"></i><i class="btnS" style="right:-3px;top:196px;height:92px"></i>
+<div class="bz"><div class="scr" id="scr">
+<div class="isl"></div>
+<div class="sb"><span id="sbt">9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4a6.7 6.7 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4 6 11.5h4z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1 1.5-2s-.7-1.7-1.5-2z" opacity=".4"/></svg></span></div>
+
+<!-- view 1: list -->
+<div class="view" id="v1"><div class="pad">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><img src="/koncepty/inpost/a/83701fefcb69.png" alt="" style="height:18px"><span style="width:32px;height:32px;border-radius:50%;background:#F1F1F1;display:grid;place-items:center;font:700 12px Inter">JK</span></div>
+<div class="lt">Przesyłki</div>
+<div class="seg"><span class="on">Odbierane</span><span>Nadane</span></div>
+<div class="pc" id="pc1"><div class="ico" style="background:var(--y)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></div><div><div class="t">Zalando<small>teraz</small></div><div class="s"><i style="background:#1DB954"></i>Gotowa do odbioru</div><div class="m">WAW23M · Puławska 12 · do 6 lis</div></div><span class="rip" id="rip"></span></div>
+<div class="pc"><div class="ico" style="background:#F1F1F1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M1 6h13v10H1zM14 10h5l3 3v3h-8z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><div><div class="t">Allegro<small>08:14</small></div><div class="s"><i style="background:#F5A400"></i>W drodze</div><div class="m">Dostawa jutro · WAW23M</div></div></div>
+<div class="pc"><div class="ico" style="background:#F1F1F1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg></div><div><div class="t">Empik<small>wt</small></div><div class="s"><i style="background:#bbb"></i>Odebrana</div><div class="m">KRA88N · 2 lis, 18:40</div></div></div>
+<div class="pc" style="opacity:.6"><div class="ico" style="background:#F1F1F1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></div><div><div class="t">Zwrot · H&amp;M<small>pon</small></div><div class="s"><i style="background:#bbb"></i>Nadany</div><div class="m">Kod QR zamiast etykiety</div></div></div>
+</div></div>
+
+<!-- view 2: detail -->
+<div class="view off-r" id="v2">
+<div class="nb"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M10 2 2 10l8 8"/></svg>Przesyłki</div>
+<div class="pad"><div style="font:800 24px/1 'Inter Tight';letter-spacing:-.03em;margin-top:12px">Zalando</div><div style="font:500 12px Inter;color:#9a9a9a;margin-top:5px">Nr 6800 2213 4471 0098 552</div></div>
+<div class="dmap"><svg viewBox="0 0 280 170" preserveAspectRatio="xMidYMid slice">
+<rect width="280" height="170" fill="#EDEBE6"/>
+<path d="M-10 40 L300 70 M-10 120 L300 100 M60 -10 L90 190 M190 -10 L170 190 M-10 160 L120 60 L300 20" stroke="#fff" stroke-width="9" fill="none"/>
+<path d="M120 -10 L140 190" stroke="#fff" stroke-width="16" fill="none"/>
+<rect x="0" y="0" width="50" height="34" fill="#DCE8D4"/><rect x="210" y="118" width="80" height="60" fill="#DCE8D4"/><rect x="96" y="130" width="34" height="50" fill="#D7E3F0"/>
+<path d="M60 150 C 90 120, 110 110, 136 86" stroke="#111" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/>
+<circle cx="60" cy="150" r="6" fill="#2F7BF6" stroke="#fff" stroke-width="3"/>
+<g transform="translate(136 86)"><circle r="16" fill="rgba(255,205,0,.3)"/><rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFCD00" stroke="#111" stroke-width="2"/></g>
+</svg><span style="position:absolute;left:10px;bottom:10px;background:#fff;border-radius:8px;padding:5px 8px;font:600 11px Inter;box-shadow:0 2px 8px rgba(0,0,0,.1)">WAW23M · 180 m</span></div>
+<div class="code"><div><div class="l">Kod odbioru</div><div class="k">482 916</div><div class="l" style="margin-top:6px">Ważny do 6 lis, 23:59</div></div><div class="qr" id="qr"></div></div>
+<div class="trk"><div class="ok">Nadana<small>Pon 18:02 · Gdańsk</small></div><div class="ok">W sortowni<small>Pon 23:40 · Warszawa</small></div><div class="now">Gotowa do odbioru<small>Dziś 07:55 · WAW23M</small></div></div>
+<div id="ob" style="position:absolute;left:18px;right:18px;bottom:96px;height:50px;border-radius:25px;background:var(--y);display:flex;align-items:center;justify-content:center;gap:8px;font:700 14px Inter;color:#111;box-shadow:0 6px 18px rgba(255,205,0,.35);transition:transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg>Otwórz skrytkę zdalnie</div>
+</div>
+
+<!-- view 3: remote open -->
+<div class="view off-r" id="v3">
+<div class="nb"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M10 2 2 10l8 8"/></svg>Zalando</div>
+<div class="pad"><div style="font:800 24px/1.05 'Inter Tight';letter-spacing:-.03em;margin-top:12px">Otwórz skrytkę<br>zdalnie</div></div>
+<div class="near"><i></i>Jesteś przy Paczkomacie WAW23M</div>
+<div class="lk"><div style="font:600 12px Inter;color:#8a8a8a">Twoja skrytka</div><div style="font:800 18px 'Inter Tight';margin-top:3px">Nr 48 · gabaryt B</div><div class="grid" id="lkg"></div></div>
+<div class="sl" id="sl"><div class="fill" id="slf"></div><div class="th" id="slt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><span id="sls">Przesuń, aby otworzyć</span></div>
+<div class="done" id="done"><div class="ck"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFCD00" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h4>Skrytka otwarta</h4><p>Prawa kolumna, trzeci rząd od góry. Zamknij drzwiczki po odbiorze.</p><div class="no">48</div></div>
+</div>
+
+<div class="tb" id="tb"><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>Przesyłki</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Nadaj</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mapa</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</div></div>
+<div class="finger" id="fg"></div>
+<div class="hi"></div>
+<div class="glare"></div>
+</div></div></div>
+</div></section>
+
+<section id="wx"><div class="st">
+<div class="head"><span class="mono" style="color:var(--y)">W każdą pogodę</span><h2 style="margin-top:14px">Zawsze otwarte.<br><span class="y">Zawsze blisko.</span></h2></div>
+<div class="rail" id="rail">
+<div class="pane"><img src="/koncepty/inpost/a/d35c846358b9.jpg" alt="Paczkomat zimą"><div class="cp"><h3>Zima</h3><span class="mono">−15°C · 06:40</span></div></div>
+<div class="pane"><img src="/koncepty/inpost/a/5df15353f374.jpg" alt="Paczkomat w nocy"><div class="cp"><h3>Noc</h3><span class="mono">Deszcz · 03:12</span></div></div>
+<div class="pane"><img src="/koncepty/inpost/a/07215c942bc4.jpg" alt="Paczkomat latem"><div class="cp"><h3>Lato</h3><span class="mono">28°C · 07:55</span></div></div>
+<div class="pane"><img src="/koncepty/inpost/a/4c69aaef8f41.jpg" alt="Paczka"><div class="cp"><h3>Twoja</h3><span class="mono">Odebrana · 10 s</span></div></div>
+</div>
+</div></section>
+
+<section id="map"><div class="st">
+<div><span class="mono" style="color:var(--y)">Śledzenie</span><h2 style="margin-top:14px">Z Gdańska<br>do Twojej skrytki.</h2><p>Jedna paczka, jedna noc. Każdy krok widzisz w aplikacji, zanim zdążysz o nią zapytać.</p>
+<div class="evs" id="evs"><div><span class="mono">18:02</span>Nadana w Paczkomacie GDA01M, Gdańsk</div><div><span class="mono">23:40</span>Sortownia, Warszawa</div><div><span class="mono">07:55</span>Gotowa do odbioru, WAW23M</div></div></div>
+<canvas id="pl"></canvas>
+</div></section>
+
+<section id="app">
+<div class="ph"><img id="appi" src="/koncepty/inpost/a/8d59b099b2e8.jpg" alt="Odbiór paczki z telefonu"></div>
+<div class="tx"><span class="mono">Aplikacja</span><h2 style="margin-top:14px">Otwórz skrytkę<br>z telefonu.</h2><p>Bez kodu, bez ekranu, bez czekania. Podchodzisz, przesuwasz, odbierasz.</p>
+<div class="stores"><a class="store" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg><span><small>Pobierz z</small>App Store</span></a><a class="store" href="#"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3.6 2.2 13.4 12 3.6 21.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z" fill="#fff"/><path d="m16.7 8.7-3.3 3.3 3.3 3.3 3.8-2.2c.7-.4.7-1.4 0-1.8z" fill="#FFCD00"/><path d="M3.6 2.2c.3-.2.8-.2 1.2 0l11.9 6.5-3.3 3.3z" fill="#bbb"/><path d="M13.4 12l3.3 3.3-11.9 6.5c-.4.2-.9.2-1.2 0z" fill="#888"/></svg><span><small>Pobierz z</small>Google Play</span></a></div></div>
+</section>
+
+<footer id="ft">
+<div class="big"><span>Wyślij</span> <span class="y" style="transition-delay:.1s">coś.</span></div>
+<div class="row"><p style="color:#c9c9c9;font-size:18px;max-width:460px;margin:0">Najbliższy Paczkomat jest bliżej, niż myślisz. Nadanie zajmuje minutę.</p><a class="btn" href="#">Nadaj paczkę →</a></div>
+<div class="disc"><span>Koncept strony przygotowany przez The Domain · thedomainstudio.com</span><span>Projekt nieoficjalny, niepowiązany z InPost S.A. Nazwa i znaki należą do ich właścicieli. Zdjęcia i wideo wygenerowane AI.</span></div>
+</footer>
+
+<script>
+const FR=["/koncepty/inpost/a/86432518df3f.jpg", "/koncepty/inpost/a/3d3e6f480303.jpg", "/koncepty/inpost/a/2bc5cdcefa0e.jpg", "/koncepty/inpost/a/7e3b9dd79daf.jpg", "/koncepty/inpost/a/266f862b5003.jpg", "/koncepty/inpost/a/285c4ae48476.jpg", "/koncepty/inpost/a/61960239351b.jpg", "/koncepty/inpost/a/5a674d5f8c59.jpg", "/koncepty/inpost/a/9eabf32ecd28.jpg", "/koncepty/inpost/a/c7914b195c53.jpg", "/koncepty/inpost/a/dfcd0fa69928.jpg", "/koncepty/inpost/a/e841a1944a6e.jpg", "/koncepty/inpost/a/9400ad99f577.jpg", "/koncepty/inpost/a/0d394c19a478.jpg", "/koncepty/inpost/a/e1d6f3d0f14c.jpg", "/koncepty/inpost/a/e935dd66bdc2.jpg", "/koncepty/inpost/a/ac5afd31f2ac.jpg", "/koncepty/inpost/a/5f12f230b756.jpg", "/koncepty/inpost/a/b783ef017ef1.jpg", "/koncepty/inpost/a/07e8dc9abf57.jpg", "/koncepty/inpost/a/ca5132b8082c.jpg", "/koncepty/inpost/a/c526fc8137fc.jpg", "/koncepty/inpost/a/1ba3470b2722.jpg", "/koncepty/inpost/a/29435038bf86.jpg", "/koncepty/inpost/a/3bc172324c56.jpg", "/koncepty/inpost/a/2fd1dd830939.jpg", "/koncepty/inpost/a/074cec71309c.jpg", "/koncepty/inpost/a/8d3a7513d8cf.jpg", "/koncepty/inpost/a/5774e6f75209.jpg", "/koncepty/inpost/a/4a1313823493.jpg", "/koncepty/inpost/a/6cd02695b12b.jpg", "/koncepty/inpost/a/7b1f723fd5be.jpg", "/koncepty/inpost/a/0ca6e657f045.jpg", "/koncepty/inpost/a/25c679146606.jpg", "/koncepty/inpost/a/4e7f44edab3f.jpg", "/koncepty/inpost/a/8b1ccb56edb0.jpg", "/koncepty/inpost/a/df6708d26798.jpg", "/koncepty/inpost/a/98541bc81519.jpg", "/koncepty/inpost/a/43f92b9250ae.jpg", "/koncepty/inpost/a/4aca307d35bd.jpg", "/koncepty/inpost/a/71e1d1f22ba4.jpg", "/koncepty/inpost/a/67d7d5dee1b3.jpg", "/koncepty/inpost/a/e8e354b8526f.jpg", "/koncepty/inpost/a/224e93c97677.jpg", "/koncepty/inpost/a/c17f0a21ada3.jpg", "/koncepty/inpost/a/f0492dcca2aa.jpg", "/koncepty/inpost/a/9f06676f3bf2.jpg", "/koncepty/inpost/a/c8334b977c92.jpg", "/koncepty/inpost/a/4fe916535cc8.jpg", "/koncepty/inpost/a/7144ee82039c.jpg", "/koncepty/inpost/a/e7d30984c9cd.jpg", "/koncepty/inpost/a/bf503310dab7.jpg", "/koncepty/inpost/a/2083c7ef6308.jpg", "/koncepty/inpost/a/4f4713fc6009.jpg", "/koncepty/inpost/a/f2615f8d4829.jpg", "/koncepty/inpost/a/8d4e42ca65f6.jpg", "/koncepty/inpost/a/c61299376b87.jpg", "/koncepty/inpost/a/aaa04a2a196d.jpg", "/koncepty/inpost/a/7857fc8f2073.jpg", "/koncepty/inpost/a/a8b8b31e76cb.jpg", "/koncepty/inpost/a/1bf3b57b6db9.jpg", "/koncepty/inpost/a/d831b2662e04.jpg", "/koncepty/inpost/a/1dd6ffb17eb5.jpg", "/koncepty/inpost/a/aac187b6ca13.jpg", "/koncepty/inpost/a/57b4e5d62b98.jpg", "/koncepty/inpost/a/5a9a08c241fd.jpg", "/koncepty/inpost/a/14b665036d70.jpg", "/koncepty/inpost/a/6b8d6a244767.jpg", "/koncepty/inpost/a/ccf071e6f5f2.jpg", "/koncepty/inpost/a/e279aa771c01.jpg", "/koncepty/inpost/a/1809e836c81a.jpg", "/koncepty/inpost/a/d0aac746fd40.jpg", "/koncepty/inpost/a/1762b1b119db.jpg", "/koncepty/inpost/a/aa2edc7b4096.jpg", "/koncepty/inpost/a/8f8286d537ba.jpg", "/koncepty/inpost/a/c16b0ae9971b.jpg", "/koncepty/inpost/a/0d0676209a42.jpg", "/koncepty/inpost/a/ecaed7d3504e.jpg", "/koncepty/inpost/a/e32b16ccc6e5.jpg", "/koncepty/inpost/a/dc969360d214.jpg", "/koncepty/inpost/a/db16d783e940.jpg", "/koncepty/inpost/a/fb840c92cb37.jpg", "/koncepty/inpost/a/ff31983b92e5.jpg", "/koncepty/inpost/a/232e8850816e.jpg", "/koncepty/inpost/a/e0f8023ecd46.jpg", "/koncepty/inpost/a/35158c529b61.jpg", "/koncepty/inpost/a/61a0190a2ae9.jpg", "/koncepty/inpost/a/8ea0c68cae6f.jpg", "/koncepty/inpost/a/1c76ded7ac88.jpg", "/koncepty/inpost/a/dbbfa06ed211.jpg", "/koncepty/inpost/a/3802fc1dca6c.jpg", "/koncepty/inpost/a/d0fe2f08eca4.jpg", "/koncepty/inpost/a/bc10ddee0d09.jpg", "/koncepty/inpost/a/f046ae793e09.jpg", "/koncepty/inpost/a/90e6c356689e.jpg", "/koncepty/inpost/a/09da078219c3.jpg", "/koncepty/inpost/a/583b82bcdac4.jpg", "/koncepty/inpost/a/a11cb8cc0412.jpg", "/koncepty/inpost/a/ada901d01119.jpg", "/koncepty/inpost/a/2073ee50e955.jpg", "/koncepty/inpost/a/56157129f6f5.jpg", "/koncepty/inpost/a/05b432d9180a.jpg", "/koncepty/inpost/a/eeb2fa6bc87d.jpg", "/koncepty/inpost/a/49bc3a331a35.jpg", "/koncepty/inpost/a/b12c4eb8a9a3.jpg", "/koncepty/inpost/a/dd27d37f05fe.jpg", "/koncepty/inpost/a/fd2ad5b700af.jpg", "/koncepty/inpost/a/da81967df457.jpg", "/koncepty/inpost/a/c9bc40b94f9b.jpg", "/koncepty/inpost/a/24d093f511f6.jpg", "/koncepty/inpost/a/8d16f73d1bd2.jpg", "/koncepty/inpost/a/7c9ef7c1d2e1.jpg", "/koncepty/inpost/a/7f44be905ee8.jpg", "/koncepty/inpost/a/07ed1dc6975c.jpg", "/koncepty/inpost/a/3d5a6c7ba794.jpg", "/koncepty/inpost/a/f4b652760c5e.jpg", "/koncepty/inpost/a/5e275beb6950.jpg", "/koncepty/inpost/a/8e35357b915f.jpg", "/koncepty/inpost/a/6f799026b889.jpg", "/koncepty/inpost/a/a7478317b81e.jpg", "/koncepty/inpost/a/9ce9e9424dc6.jpg", "/koncepty/inpost/a/eda67a7739e1.jpg", "/koncepty/inpost/a/dc4faf04a154.jpg", "/koncepty/inpost/a/3062cabe620f.jpg", "/koncepty/inpost/a/af32870d7db9.jpg", "/koncepty/inpost/a/485829d9e9d7.jpg", "/koncepty/inpost/a/974d57f9c73e.jpg", "/koncepty/inpost/a/d2ae438ba4f9.jpg", "/koncepty/inpost/a/e70d13947d08.jpg", "/koncepty/inpost/a/086e5b65bd1a.jpg", "/koncepty/inpost/a/8bd5314acb0a.jpg", "/koncepty/inpost/a/7d0239861bbb.jpg", "/koncepty/inpost/a/2d3d5889c6db.jpg", "/koncepty/inpost/a/17a6bd62bfbd.jpg", "/koncepty/inpost/a/8efdd9ff3d19.jpg", "/koncepty/inpost/a/5e3e92c4e1ab.jpg", "/koncepty/inpost/a/dab4e8546a57.jpg", "/koncepty/inpost/a/c2c286e424eb.jpg", "/koncepty/inpost/a/7eb668bd316e.jpg", "/koncepty/inpost/a/6b44c63fdbb2.jpg", "/koncepty/inpost/a/3480c8948eb0.jpg", "/koncepty/inpost/a/c3c3ba0e4ec7.jpg", "/koncepty/inpost/a/b9f535cbbff1.jpg", "/koncepty/inpost/a/36f69805f267.jpg", "/koncepty/inpost/a/ef4c97c2e293.jpg", "/koncepty/inpost/a/8a3014102ac9.jpg", "/koncepty/inpost/a/d491a7eaadd5.jpg", "/koncepty/inpost/a/a41728c1e4bd.jpg", "/koncepty/inpost/a/a0f9dda93682.jpg", "/koncepty/inpost/a/0f1517a9e421.jpg", "/koncepty/inpost/a/19d25e31b15e.jpg", "/koncepty/inpost/a/5d8e7def2ab1.jpg", "/koncepty/inpost/a/71abea2a6a30.jpg", "/koncepty/inpost/a/53f240cdce4b.jpg", "/koncepty/inpost/a/451672f7df50.jpg", "/koncepty/inpost/a/783f268d3c9a.jpg", "/koncepty/inpost/a/9a9125014082.jpg", "/koncepty/inpost/a/dd05daaf2e47.jpg", "/koncepty/inpost/a/fa2a134405d6.jpg", "/koncepty/inpost/a/a070b4e504ab.jpg", "/koncepty/inpost/a/0a585527670c.jpg", "/koncepty/inpost/a/95e2a43daada.jpg", "/koncepty/inpost/a/1e373a872488.jpg", "/koncepty/inpost/a/7b7a09a005ea.jpg", "/koncepty/inpost/a/85a178ff08cf.jpg", "/koncepty/inpost/a/f9574f46ee3d.jpg", "/koncepty/inpost/a/43c378697bb0.jpg", "/koncepty/inpost/a/693481327e74.jpg", "/koncepty/inpost/a/95a634e0b3f3.jpg", "/koncepty/inpost/a/dc7be093fc21.jpg", "/koncepty/inpost/a/9e1542bdefcc.jpg", "/koncepty/inpost/a/ff6c1dfd07a9.jpg", "/koncepty/inpost/a/d427ec14a086.jpg", "/koncepty/inpost/a/60a8a639ff5b.jpg", "/koncepty/inpost/a/2b51d221a975.jpg", "/koncepty/inpost/a/ab135f143aed.jpg", "/koncepty/inpost/a/9d1cbc336aa7.jpg", "/koncepty/inpost/a/83b8d898250c.jpg", "/koncepty/inpost/a/c26eb34f1249.jpg", "/koncepty/inpost/a/9a1fae465062.jpg", "/koncepty/inpost/a/ddf626d05958.jpg", "/koncepty/inpost/a/40099b8c54e1.jpg", "/koncepty/inpost/a/df0db9267ebb.jpg", "/koncepty/inpost/a/5f51f6418045.jpg", "/koncepty/inpost/a/172d751dbef9.jpg", "/koncepty/inpost/a/9f6726965dc3.jpg", "/koncepty/inpost/a/6f4ddd9dd5bf.jpg", "/koncepty/inpost/a/239c7ea51605.jpg", "/koncepty/inpost/a/572fd4c82866.jpg", "/koncepty/inpost/a/b53ab0e473f0.jpg", "/koncepty/inpost/a/5ad90e410dd1.jpg", "/koncepty/inpost/a/28ad9a29c518.jpg", "/koncepty/inpost/a/62d3ccbc3e80.jpg", "/koncepty/inpost/a/7fdcaceb4a81.jpg", "/koncepty/inpost/a/3fe722976b8e.jpg", "/koncepty/inpost/a/7eeff91d82b6.jpg", "/koncepty/inpost/a/e6b2a484dd8c.jpg", "/koncepty/inpost/a/4584aa82db4b.jpg", "/koncepty/inpost/a/749b656cbe6c.jpg", "/koncepty/inpost/a/cccc3370f48d.jpg", "/koncepty/inpost/a/a2db22ad2df1.jpg", "/koncepty/inpost/a/b2f2fd275115.jpg", "/koncepty/inpost/a/0f6aeb35b9d0.jpg", "/koncepty/inpost/a/4fc876c0f559.jpg", "/koncepty/inpost/a/55f461a0b8a3.jpg", "/koncepty/inpost/a/846edd8a3e65.jpg", "/koncepty/inpost/a/eb99054771a3.jpg", "/koncepty/inpost/a/d89a9e8ba928.jpg", "/koncepty/inpost/a/b7373267492c.jpg", "/koncepty/inpost/a/13e26d5510da.jpg", "/koncepty/inpost/a/68f2ee5127c4.jpg", "/koncepty/inpost/a/7e1a9480740b.jpg", "/koncepty/inpost/a/92fe6d521a32.jpg", "/koncepty/inpost/a/7885c1d0d125.jpg", "/koncepty/inpost/a/e513862073bc.jpg", "/koncepty/inpost/a/3f3253b88f8d.jpg", "/koncepty/inpost/a/e90b6d7bc0e1.jpg", "/koncepty/inpost/a/bcd28f11667d.jpg", "/koncepty/inpost/a/c28082d81034.jpg", "/koncepty/inpost/a/26df64c88a43.jpg", "/koncepty/inpost/a/d5f46cfd10e4.jpg", "/koncepty/inpost/a/35d9de52d855.jpg", "/koncepty/inpost/a/5c891590601b.jpg", "/koncepty/inpost/a/0beb941cb9d5.jpg", "/koncepty/inpost/a/ec38bd4d09aa.jpg", "/koncepty/inpost/a/6b2130aff8c1.jpg", "/koncepty/inpost/a/ce7804c16ed1.jpg", "/koncepty/inpost/a/d34734db6a2d.jpg", "/koncepty/inpost/a/9a0ea4ded8f4.jpg", "/koncepty/inpost/a/9860768cadfe.jpg", "/koncepty/inpost/a/2d83d3d6db1e.jpg", "/koncepty/inpost/a/267508a5347a.jpg", "/koncepty/inpost/a/90fb14f5e356.jpg", "/koncepty/inpost/a/777d2dd00166.jpg", "/koncepty/inpost/a/9c5478bee28e.jpg", "/koncepty/inpost/a/dcd5ac76c31c.jpg", "/koncepty/inpost/a/6d6dea81c2d9.jpg", "/koncepty/inpost/a/297596a3d297.jpg", "/koncepty/inpost/a/2c8248d96e76.jpg", "/koncepty/inpost/a/1c2c573d0ab2.jpg", "/koncepty/inpost/a/19e1d2ef94b3.jpg", "/koncepty/inpost/a/e3048aa4356d.jpg", "/koncepty/inpost/a/1ff5144af5c6.jpg", "/koncepty/inpost/a/fafd5dfba5c9.jpg", "/koncepty/inpost/a/d852504cf0c9.jpg", "/koncepty/inpost/a/bd0abc3dda34.jpg", "/koncepty/inpost/a/b121730ef4c4.jpg", "/koncepty/inpost/a/7ef57901cd57.jpg", "/koncepty/inpost/a/f2ad3261418b.jpg", "/koncepty/inpost/a/7213d5b84d89.jpg", "/koncepty/inpost/a/8cd2cc010704.jpg", "/koncepty/inpost/a/94f31487e913.jpg", "/koncepty/inpost/a/b771ab0e5d66.jpg", "/koncepty/inpost/a/31f3dfb90bfd.jpg", "/koncepty/inpost/a/81ad99924f7b.jpg", "/koncepty/inpost/a/3b2c6ccd18e3.jpg", "/koncepty/inpost/a/e542e3fe6236.jpg", "/koncepty/inpost/a/9e81ea74a5d8.jpg", "/koncepty/inpost/a/2f28d6a16a56.jpg", "/koncepty/inpost/a/959fa1d6651c.jpg", "/koncepty/inpost/a/e8f01ccada32.jpg", "/koncepty/inpost/a/7edb2901a758.jpg", "/koncepty/inpost/a/2c17fa921966.jpg", "/koncepty/inpost/a/61932bbed2e3.jpg", "/koncepty/inpost/a/359f023006f3.jpg", "/koncepty/inpost/a/eb52eb51fd74.jpg", "/koncepty/inpost/a/c13ca610dc80.jpg", "/koncepty/inpost/a/cfdb20347f76.jpg", "/koncepty/inpost/a/3c7354c6385e.jpg", "/koncepty/inpost/a/3d753273102b.jpg", "/koncepty/inpost/a/2af1a13c2650.jpg", "/koncepty/inpost/a/d7ba430d48ba.jpg", "/koncepty/inpost/a/58643404190d.jpg", "/koncepty/inpost/a/41e2a1a01e19.jpg", "/koncepty/inpost/a/1803942f5028.jpg", "/koncepty/inpost/a/9e46bb301992.jpg", "/koncepty/inpost/a/8daafe16b227.jpg", "/koncepty/inpost/a/7d6aa3740ace.jpg", "/koncepty/inpost/a/5db26a255e75.jpg", "/koncepty/inpost/a/58de6abf21a9.jpg", "/koncepty/inpost/a/1effbbf86677.jpg", "/koncepty/inpost/a/0b52ef38a7c6.jpg", "/koncepty/inpost/a/68314a2e862b.jpg", "/koncepty/inpost/a/f6560b33bc5a.jpg"];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const $=id=>document.getElementById(id);
+const ld=$('ld');window.addEventListener('load',()=>setTimeout(()=>ld.classList.add('up'),1500));
+// frames
+const imgs=FR.map(s=>{const i=new Image();i.decoding='async';i.src=s;return i});
+const cv=$('cv'),cx=cv.getContext('2d');
+function fit(){const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d}
+fit();addEventListener('resize',()=>{fit();last=-1;sy=-1});
+let last=-1,sy=-1;
+function draw(i){let im=imgs[i];if(!im||!im.complete||!im.naturalWidth){for(let k=i;k>=0;k--){if(imgs[k].complete&&imgs[k].naturalWidth){im=imgs[k];break}}if(!im||!im.naturalWidth)return false}
+ const W=cv.width,H=cv.height,r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;
+ cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);return true}
+imgs[0].onload=()=>draw(0);
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(el.offsetHeight-innerHeight))};
+const caps=[...document.querySelectorAll('.cap')],chs=[...document.querySelectorAll('.chap div')];
+// statement words
+const stp=$('stp');const words=stp.textContent.trim().split(/\s+/);stp.innerHTML=words.map(w=>`<span class="${/^(\d|InPost|Paczkomat|całą)/.test(w)?'k':''}">${w}</span>`).join(' ');
+const ws=[...stp.children];
+// QR
+const qr=$('qr');let s=7;for(let i=0;i<121;i++){const x=i%11,y=Math.floor(i/11);const f=(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7);const fi=f&&!(x%10==1&&y%10==1)&&!((x==1||x==9)&&(y==1||y==9));s=(s*16807)%2147483647;const on=f?(x==0||x==2||x==8||x==10||y==0||y==2||y==8||y==10||(x%8==1&&y%8==1)):s%2;qr.insertAdjacentHTML('beforeend',`<i class="${on?'':'w'}"></i>`)}
+// locker grid
+const lkg=$('lkg');for(let i=0;i<24;i++)lkg.insertAdjacentHTML('beforeend',`<i class="${i===17?'t':''}"></i>`);
+// observers
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});io.observe($('ft'));
+// map
+const PL=[[14.2,53.9],[14.4,53.3],[14.1,52.8],[14.7,52.1],[14.6,51.4],[15.0,51.0],[16.0,50.6],[16.3,50.7],[16.6,50.2],[17.7,50.3],[18.0,49.9],[18.8,49.5],[19.4,49.6],[20.0,49.2],[20.9,49.3],[22.0,49.2],[22.6,49.1],[22.9,49.6],[23.5,50.3],[24.1,50.8],[23.6,51.6],[23.6,52.6],[23.9,52.9],[23.5,53.6],[23.4,54.2],[22.7,54.4],[19.7,54.4],[19.4,54.3],[18.6,54.4],[18.7,54.7],[18.2,54.8],[16.8,54.6],[15.6,54.2]];
+const ROUTE=[[18.65,54.35],[18.9,53.9],[19.4,53.2],[20.2,52.7],[21.0,52.23]];
+const CITIES=[['Gdańsk',18.65,54.35],['Warszawa',21.0,52.23],['Kraków',19.94,50.06],['Wrocław',17.03,51.11],['Poznań',16.93,52.41],['Łódź',19.46,51.76],['Szczecin',14.55,53.43],['Lublin',22.57,51.25],['Białystok',23.16,53.13]];
+const pc=$('pl'),px=pc.getContext('2d');let dots=[],P,mapW,mapH;
+function buildMap(){const d=Math.min(2,devicePixelRatio||1),W=pc.clientWidth,H=pc.clientHeight;mapW=W;mapH=H;pc.width=W*d;pc.height=H*d;px.setTransform(d,0,0,d,0,0);
+ const lon0=13.9,lon1=24.3,lat0=48.9,lat1=55,k=.62,s=Math.min(W/((lon1-lon0)*k),H/(lat1-lat0))*.94;
+ const ox=(W-(lon1-lon0)*k*s)/2,oy=(H-(lat1-lat0)*s)/2;P=([lo,la])=>[ox+(lo-lon0)*k*s,oy+(lat1-la)*s];
+ const path=new Path2D();PL.forEach((p,i)=>{const [x,y]=P(p);i?path.lineTo(x,y):path.moveTo(x,y)});path.closePath();
+ dots=[];const step=Math.max(7,W/78);
+ for(let y=step/2;y<H;y+=step)for(let x=step/2;x<W;x+=step)if(px.isPointInPath(path,x*d,y*d))dots.push([x,y]);}
+buildMap();addEventListener('resize',buildMap);
+function lerpRoute(t){const pts=ROUTE.map(P);const seg=[];let L=0;for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);L+=l}
+ let want=t*L,out=[pts[0]];for(let i=1;i<pts.length;i++){if(want>=seg[i-1]){out.push(pts[i]);want-=seg[i-1]}else{const f=want/seg[i-1];out.push([pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f]);break}}return out}
+function drawMap(t){const W=mapW,H=mapH;px.clearRect(0,0,W,H);const r=Math.max(1.3,W/520);
+ px.fillStyle='rgba(255,255,255,.16)';dots.forEach(([x,y])=>{px.beginPath();px.arc(x,y,r,0,7);px.fill()});
+ px.font='500 11px "JetBrains Mono",monospace';px.textBaseline='middle';
+ CITIES.forEach(([n,lo,la],i)=>{const [x,y]=P([lo,la]);const hot=(i===0)||(i===1&&t>.98);px.fillStyle=hot?'#FFCD00':'rgba(255,255,255,.5)';px.beginPath();px.arc(x,y,hot?4:2.5,0,7);px.fill();px.fillStyle=hot?'#fff':'rgba(255,255,255,.45)';px.fillText(n.toUpperCase(),x+9,y)});
+ const pts=lerpRoute(t);px.strokeStyle='#FFCD00';px.lineWidth=2.5;px.lineCap='round';px.lineJoin='round';px.beginPath();pts.forEach(([x,y],i)=>i?px.lineTo(x,y):px.moveTo(x,y));px.stroke();
+ const [hx,hy]=pts[pts.length-1];px.fillStyle='rgba(255,205,0,.25)';px.beginPath();px.arc(hx,hy,12,0,7);px.fill();px.fillStyle='#FFCD00';px.fillRect(hx-6,hy-6,12,12);px.strokeStyle='#111';px.lineWidth=2;px.strokeRect(hx-6,hy-6,12,12)}
+// phone choreography
+const v1=$('v1'),v2=$('v2'),v3=$('v3'),fg=$('fg'),rip=$('rip'),scr=$('scr');
+function finger(on,x,y,press){fg.style.opacity=on?1:0;fg.style.left=x+'px';fg.style.top=y+'px';fg.style.transform=`translate(-50%,-50%) scale(${press?0.82:1})`}
+function phone(p){
+ // p 0..1 across the section; 3 stages
+ const st=Math.min(2,Math.floor(p*3));
+ document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===st));
+ [0,1,2].forEach(i=>$('p'+i).style.transform=`scaleX(${clamp(p*3-i)})`);
+ // stage 1: list, finger taps first card at end
+ const a=clamp(p*3);
+ const tap=sm(.55,.75,a),press=a>.72&&a<.86;
+ rip.style.left='40%';rip.style.top='30%';rip.style.opacity=press?1:0;rip.style.transform=`translate(-50%,-50%) scale(${press?6:0})`;rip.style.transition='transform .5s,opacity .5s';
+ const toDetail=p>=1/3-0.02;
+ // stage 2: detail, finger scrolls then taps "Otwórz"
+ const b=clamp(p*3-1);
+ const toOpen=p>=2/3-0.02;
+ v1.className='view'+(toDetail?' off-l':'');
+ v2.className='view'+(toDetail?(toOpen?' off-l':''):' off-r');
+ v3.className='view'+(toOpen?'':' off-r');
+ // stage 3: slider
+ const c=clamp(p*3-2);
+ const sl=$('sl'),W=sl.clientWidth-62;const sv=sm(.15,.6,c);
+ $('slt').style.transform=`translateX(${sv*W}px)`;$('slf').style.width=(62+sv*W)+'px';$('sls').style.opacity=1-sv*1.6;
+ const opened=c>.66;$('done').classList.toggle('on',opened);document.querySelector('.lk .grid i.t').classList.toggle('op',sv>.95);
+ $('tb').style.opacity=toOpen?0:1;
+ // finger
+ const R={width:scr.offsetWidth,height:scr.offsetHeight};
+ if(p<1/3){finger(a>.4&&a<.95,R.width*.42,R.height*.37,press)}
+ else if(p<2/3){const pr=b>.78;finger(b>.5&&b<.97,R.width*.5,R.height-96-25,pr);$('ob').style.transform=`scale(${pr?.96:1})`}
+ else {finger(c>.1&&c<.64,R.width*.13+sv*(R.width*.74),R.height-104-31-52+52,true)}
+}
+// loop
+function tick(){requestAnimationFrame(tick);if(scrollY===sy)return;sy=scrollY;
+ $('nav').classList.toggle('sc',scrollY>innerHeight*8);
+ const fp=prog($('film'));const fi=Math.round(fp*(FR.length-1));if(fi!==last&&draw(fi))last=fi;
+ caps.forEach(c=>{const a=+c.dataset.a,b=+c.dataset.b,len=b-a;const tin=sm(a,a+len*.22,fp),tout=b>1?0:sm(b-len*.18,b,fp);const o=tin*(1-tout);c.style.opacity=o;c.classList.toggle('on',o>.5);
+  c.querySelectorAll('.ln>span').forEach((s,i)=>s.style.transform=`translateY(${(1-sm(a+i*.012,a+len*.25+i*.012,fp))*105}%)`);
+  const p=c.querySelector('p');if(p)p.style.transform=`translateY(${-tout*30}px)`});
+ chs.forEach((d,i)=>{const a=[0,.25,.5,.76][i],b=[.25,.5,.76,1][i];d.querySelector('b').style.transform=`scaleX(${clamp((fp-a)/(b-a))})`;d.classList.toggle('on',fp>=a&&fp<b+.001)});
+ const sec=Math.round(fp*620);$('clk').textContent=`03:${String(12+Math.floor((4+sec)/60)).padStart(2,'0')}:${String((4+sec)%60).padStart(2,'0')}`;
+ const r=stp.getBoundingClientRect();const sp=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35));ws.forEach((w,i)=>w.classList.toggle('on',i/ws.length<sp));
+ const hp=prog($('how'));phone(hp);
+ const ip=$('iph');if(innerWidth>900){ip.style.transform=`perspective(1600px) rotateY(${-10+hp*14}deg) rotateX(${3-hp*3}deg)`}else{const sc=Math.min(1,(innerHeight-290)/664);ip.style.transform=`scale(${sc})`;ip.style.marginBottom=`${-664*(1-sc)}px`}
+ const wp=prog($('wx')),rail=$('rail');const max=rail.scrollWidth-innerWidth+parseFloat(getComputedStyle(rail).paddingLeft)*2;rail.style.transform=`translateX(${-wp*max}px)`;
+ rail.querySelectorAll('img').forEach((im,i)=>im.style.transform=`scale(1.12) translateX(${(wp*3-i)*-16}px)`);
+ const mp=prog($('map'));const rt=sm(.08,.8,mp);drawMap(rt);[...$('evs').children].forEach((e,i)=>e.classList.toggle('on',rt>=[0,.6,.99][i]));
+ const ai=$('appi').getBoundingClientRect();$('appi').style.transform=`translateY(${clamp(-ai.top/innerHeight,-1,1)*-60-40}px)`;
+}
+tick();
+let n=0;imgs.forEach(im=>im.addEventListener('load',()=>{if(++n%20===0||n===imgs.length){last=-1;sy=-1}}));
+</script>
+</body>
+</html>
