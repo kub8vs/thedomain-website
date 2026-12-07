@@ -226,14 +226,42 @@ h2.d{font-size:clamp(38px,5.6vw,88px)}
 .tm .info{padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tm .info p{color:var(--muted);font-size:14px}
 
-/* ---------- GALLERY ---------- */
-.gal{overflow:hidden;padding:20px 0 0}
-.gal .rail{display:flex;gap:14px;width:max-content;will-change:transform}
-.gal figure{width:clamp(220px,24vw,340px);aspect-ratio:3/4;overflow:hidden;flex:none;position:relative}
-.gal figure:nth-child(even){margin-top:60px}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.gal figure:hover img{transform:scale(1.06)}
-.gal figcaption{position:absolute;left:12px;bottom:10px;font-size:12px;font-weight:600;background:var(--ink);padding:4px 8px;text-transform:uppercase;letter-spacing:.06em}
+/* ---------- GALLERY (pinned horizontal, Tesla-style) ---------- */
+#prace{position:relative}
+body{overflow-x:clip}
+.tg-pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.tg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.tg-head h2{margin-top:14px}
+.tg-side{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:none}
+.tg-count{font-size:20px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tg-count b{color:var(--cream);font-weight:500}
+.tg-bar{width:140px;height:2px;background:rgba(253,244,237,.14);overflow:hidden;border-radius:2px}
+.tg-bar i{display:block;height:100%;background:var(--orange2);transform-origin:left;transform:scaleX(0)}
+.tg-track{display:flex;gap:18px;padding:36px max(20px,calc((100vw - 1280px)/2)) 0;width:max-content;will-change:transform}
+.shot{position:relative;flex:none;height:58vh;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#1A0F0A}
+.shot:nth-child(odd){height:50vh;margin-top:4vh}
+.shot.wide{aspect-ratio:4/3}
+.shot img{position:absolute;top:0;left:-8%;width:116%;max-width:none;height:100%;object-fit:cover;transform:translateX(var(--px,0));transition:filter .4s}
+.shot figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(17,11,8,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(253,244,237,.12);font-variant-numeric:tabular-nums}
+.shot figcaption span{color:var(--peach);margin-right:6px}
+.shot button{position:absolute;inset:0;z-index:2;cursor:zoom-in}
+.shot .zoom{position:absolute;right:12px;top:12px;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(17,11,8,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transform:scale(.8);transition:.35s var(--ease)}
+.shot .zoom svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media (hover:hover){.shot:hover img{filter:brightness(1.1)}.shot:hover .zoom{opacity:1;transform:none}}
+.tg-hint{margin-top:22px;font-size:13px;color:var(--muted)}
+.lbx{position:fixed;inset:0;z-index:400;background:#0A0604;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.lbx.on{opacity:1;pointer-events:auto}
+.lbx img{max-width:min(92vw,820px);max-height:min(72vh,1066px);width:auto;height:auto;border-radius:18px;transform:scale(.94);transition:transform .6s var(--ease),opacity .25s}
+.lbx.on img{transform:none}
+.lbx-bar{position:absolute;left:20px;right:20px;bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.lbx-bar b{color:var(--cream);font-weight:500}
+.lbx-r{display:flex;gap:8px;align-items:center}
+.circ{width:48px;height:48px;border-radius:50%;border:1px solid rgba(253,244,237,.2);display:grid;place-items:center;transition:background .25s,color .25s}
+.circ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+@media (hover:hover){.circ:hover{background:var(--cream);color:var(--ink)}.circ.x:hover svg{transform:rotate(90deg)}}
+.lbx .x{position:absolute;top:20px;right:20px}
+.lbx .btn{padding:13px 22px}
+@media (max-width:768px){.tg-head{flex-direction:column;align-items:flex-start;gap:16px}.tg-side{flex-direction:row;align-items:center;align-self:stretch;justify-content:space-between}.tg-bar{width:110px}.shot{height:50vh}.shot:nth-child(odd){height:42vh}.lbx-bar{justify-content:center;text-align:center}.lbx-bar>span{width:100%}.lbx img{max-height:64vh}}
 
 /* ---------- REVIEWS ---------- */
 .rev{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:center}
@@ -408,8 +436,6 @@ nav.top .lg img{height:18px}
 .tm .ph{border-radius:24px}
 .tm .ph .nm{font-family:'Instrument Serif';font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:clamp(40px,4vw,62px)}
 .tm .info{padding:16px 6px 0}
-.gal figure{border-radius:22px}
-.gal figcaption{border-radius:999px;background:rgba(17,11,8,.75);backdrop-filter:blur(8px);text-transform:none;letter-spacing:0;font-weight:500;padding:5px 12px}
 .rev .num{font-family:'Instrument Serif';font-weight:400;color:var(--orange2);letter-spacing:-.03em}
 .rev .bars i{border-radius:999px;height:4px}
 .quote p{font-family:'Instrument Serif';font-weight:400;font-stretch:100%;text-transform:none;font-size:clamp(26px,3.2vw,44px)}
@@ -821,10 +847,21 @@ body.ready .hx-line .l>span{transform:none;opacity:1}
 </section>
 
 <!-- ============ GALLERY ============ -->
-<section id="prace">
-  <div class="wrap"><div class="eyebrow">Prace z fotela</div></div>
-  <div class="gal"><div class="rail" id="rail"></div></div>
+<section id="prace" aria-labelledby="galT">
+  <div class="tg-pin">
+    <div class="wrap tg-head">
+      <div><div class="eyebrow">Galeria · prace z fotela</div><h2 class="d" id="galT">Z bliska. <em>Prosto z fotela.</em></h2></div>
+      <div class="tg-side"><span class="tg-count"><b id="gI">01</b> / <span id="gN">11</span></span><div class="tg-bar"><i id="gBar"></i></div></div>
+    </div>
+    <div class="tg-track" id="rail"></div>
+    <div class="wrap tg-hint">Przewijaj w dół, a galeria jedzie w bok. Kliknij zdjęcie, żeby je powiększyć i od razu zarezerwować taki styl.</div>
+  </div>
 </section>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Galeria">
+  <button class="circ x" id="lbX" aria-label="Zamknij"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img id="lbImg" alt="">
+  <div class="lbx-bar"><span id="lbCap"></span><div class="lbx-r"><button class="circ" id="lbP" aria-label="Poprzednie"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="circ" id="lbN" aria-label="Następne"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn" id="lbGo">Chcę taki styl <span class="arr">→</span></button></div></div>
+</div>
 
 <!-- ============ REVIEWS ============ -->
 <section class="sec" id="opinie">
@@ -1064,11 +1101,33 @@ $('#team').innerHTML=TEAM.map(t=>`<div class="tm rv"><div class="ph"><img src="$
 $$('#team .rv').forEach(el=>io.observe(el));
 $$('#team button').forEach(b=>b.onclick=()=>{Object.assign(st,{svc:'cut',bb:b.dataset.b,day:null,time:null});renderSvc();renderBB();document.getElementById('rezerwacja').scrollIntoView({behavior:'smooth'});setTimeout(()=>go(0),400);toast('Wybrano: '+b.dataset.b.replace(/^./,c=>c.toUpperCase())+'. Teraz usługa.')});
 
-/* gallery rail */
-const G=[['cut1','Crop'],['w1','Wzór'],['cut3','Mullet'],['w7','Freestyle'],['w6','Textured crop'],['cut2','Fade'],['w12','Linie'],['w13','Metamorfoza'],['w9','Taper'],['cut4','Flow'],['w5','Wzór']];
-$('#rail').innerHTML=G.map(g=>`<figure><img src="img/${g[0]}.webp" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
-function railMove(){const r=$('#rail'),sec=$('#prace').getBoundingClientRect();const p=(innerHeight-sec.top)/(innerHeight+sec.height);
- const max=r.scrollWidth-innerWidth+40;r.style.transform=`translateX(${-Math.max(0,Math.min(1,p))*max}px)`}
+/* gallery: pinned horizontal track + lightbox (Tesla-style) */
+const G=[['cut1','Crop','cut'],['w1','Wzór','cut'],['cut3','Mullet','long'],['w7','Freestyle','cut'],['w6','Textured crop','cut'],['cut2','Fade','cut'],['w12','Linie','cut'],['w13','Metamorfoza','meta'],['w9','Taper','cut'],['cut4','Flow','long'],['w5','Wzór','cut']];
+const pad2=n=>String(n).padStart(2,'0'),rail=$('#rail'),gSec=$('#prace');
+rail.innerHTML=G.map((g,i)=>`<figure class="shot"><img src="img/${g[0]}.webp" alt="${g[1]}" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><figcaption><span>${pad2(i+1)}</span>${g[1]}</figcaption><button aria-label="Powiększ: ${g[1]}" data-i="${i}"></button></figure>`).join('');
+let gSpan=0,gCur=0,gTgt=0;
+function railLayout(){gSpan=Math.max(0,rail.scrollWidth-innerWidth);gSec.style.height=(innerHeight+gSpan)+'px'}
+function railMove(){const r=gSec.getBoundingClientRect();gTgt=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)))}
+$$('.shot img',rail).forEach(im=>{const f=()=>{if(im.naturalWidth>im.naturalHeight*1.1){im.closest('.shot').classList.add('wide');railLayout()}};im.complete?f():im.addEventListener('load',f,{once:true})});
+$('#gN').textContent=pad2(G.length);
+const gRM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function gTick(){railMove();gCur+=(gTgt-gCur)*(gRM?1:.12);if(Math.abs(gTgt-gCur)<.0004)gCur=gTgt;
+ rail.style.transform=`translate3d(${-gCur*gSpan}px,0,0)`;
+ const sh=rail.children,k=gCur*(sh.length-1);for(let i=0;i<sh.length;i++)sh[i].firstElementChild.style.setProperty('--px',Math.max(-6.5,Math.min(6.5,(k-i)*-3))+'%');
+ $('#gI').textContent=pad2(Math.min(G.length,Math.round(k)+1));$('#gBar').style.transform=`scaleX(${.04+gCur*.96})`;
+ requestAnimationFrame(gTick)})();
+addEventListener('resize',railLayout);addEventListener('load',railLayout);railLayout();
+const lbx=$('#lbx'),lbImg=$('#lbImg');let lbI=0;
+function lbOpen(i){lbI=(i+G.length)%G.length;const g=G[lbI],sv=SVC.find(x=>x.id===g[2]);lbImg.src='img/'+g[0]+'.webp';lbImg.alt=g[1];
+ $('#lbCap').innerHTML=`<b>${pad2(lbI+1)} / ${pad2(G.length)}</b> · ${g[1]} · ${sv.n}, ${sv.p} zł`;
+ if(!lbx.classList.contains('on')){lbx.classList.add('on');document.body.classList.add('locked');$('#lbX').focus()}}
+function lbClose(){if(!lbx.classList.contains('on'))return;lbx.classList.remove('on');document.body.classList.remove('locked')}
+rail.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)lbOpen(+b.dataset.i)});
+$('#lbX').onclick=lbClose;$('#lbP').onclick=()=>lbOpen(lbI-1);$('#lbN').onclick=()=>lbOpen(lbI+1);
+lbx.addEventListener('click',e=>{if(e.target===lbx)lbClose()});
+addEventListener('keydown',e=>{if(!lbx.classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbOpen(lbI+1);if(e.key==='ArrowLeft')lbOpen(lbI-1)});
+let lbT=null;lbx.addEventListener('touchstart',e=>lbT=e.touches[0].clientX,{passive:true});lbx.addEventListener('touchend',e=>{if(lbT==null)return;const dx=e.changedTouches[0].clientX-lbT;if(Math.abs(dx)>40)lbOpen(lbI+(dx<0?1:-1));lbT=null});
+$('#lbGo').onclick=()=>{const g=G[lbI];lbClose();Object.assign(st,{svc:g[2],day:null,time:null});renderSvc();renderBB();document.getElementById('rezerwacja').scrollIntoView({behavior:'smooth'});setTimeout(()=>go(1),400);toast('Wybrano styl: '+g[1]+'. Teraz wybierz barbera.')};
 
 /* reviews counter */
 const rio=new IntersectionObserver(es=>{if(es[0].isIntersecting){let n=0;const iv=setInterval(()=>{n=Math.min(1012,n+23);$('#revCount').textContent=n;if(n>=1012)clearInterval(iv)},16);rio.disconnect()}},{threshold:.3});rio.observe($('#revBox'));
