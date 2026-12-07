@@ -96,7 +96,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #F3F2EE;outline-offset:3p
   .ev-c{top:auto;bottom:88px;height:322px !important}
   .pv{position:relative !important;height:auto !important}
   .pv>div{position:relative !important}
-  .pv img{height:auto !important;aspect-ratio:2/1;object-position:0 0 !important}
+  .pv img,.pv video{height:auto !important;aspect-ratio:2/1;object-position:0 0 !important}
   .pt{position:relative !important;left:auto !important;right:auto !important;top:auto !important;padding:12px 18px 0}
   .st-t{text-align:center}
 }
