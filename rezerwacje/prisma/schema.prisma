@@ -1,0 +1,119 @@
+// Domain Rezerwacje: jeden system rezerwacji dla wielu firm (multi-tenant).
+// Każda firma = Business, ma swoje stanowiska (Resource), usługi (Service) i rezerwacje (Booking).
+// Podwójnej rezerwacji pilnuje sama baza: constraint booking_no_overlap w migracji 0001_init.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model Business {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  name          String
+  industry      String    @default("inne")
+  phone         String?
+  email         String
+  address       String?
+  timezone      String    @default("Europe/Warsaw")
+  accent        String    @default("#111111")
+  // 7 dni (0 = niedziela): {"open":"10:00","close":"20:00"} albo null = zamknięte
+  hours         Json
+  slotStepMin   Int       @default(15)
+  bufferMin     Int       @default(0)
+  minLeadMin    Int       @default(60)
+  maxDaysAhead  Int       @default(60)
+  cancelHours   Int       @default(12)
+  resourceLabel String    @default("Stanowisko") // jak firma nazywa stanowisko: Fryzjer, Symulator, Pokój…
+  welcome       String?
+  setupDone     Boolean   @default(false)
+  connectedHost String?
+  connectedAt   DateTime?
+  plan          String    @default("TRIAL")
+  createdAt     DateTime  @default(now())
+  users         User[]
+  resources     Resource[]
+  services      Service[]
+  bookings      Booking[]
+  closures      Closure[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  role         String   @default("OWNER") // OWNER | STAFF
+  businessId   String
+  business     Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+}
+
+model Resource {
+  id         String    @id @default(cuid())
+  businessId String
+  business   Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name       String
+  active     Boolean   @default(true)
+  sort       Int       @default(0)
+  bookings   Booking[]
+
+  @@index([businessId])
+}
+
+model Service {
+  id          String    @id @default(cuid())
+  businessId  String
+  business    Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  durationMin Int
+  price       Int // grosze brutto
+  active      Boolean   @default(true)
+  sort        Int       @default(0)
+  bookings    Booking[]
+
+  @@index([businessId])
+}
+
+model Booking {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  businessId  String
+  business    Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  serviceId   String
+  service     Service   @relation(fields: [serviceId], references: [id])
+  resourceId  String
+  resource    Resource  @relation(fields: [resourceId], references: [id])
+  start       DateTime
+  end         DateTime
+  blockEnd    DateTime // koniec + przerwa firmy; tego pilnuje constraint
+  name        String
+  phone       String
+  email       String?
+  note        String?
+  price       Int
+  status      String    @default("CONFIRMED") // CONFIRMED | CANCELLED | COMPLETED | NO_SHOW
+  source      String    @default("ONLINE") // ONLINE | PANEL
+  token       String // sekret w linku „zarządzaj rezerwacją”
+  remindedAt  DateTime?
+  cancelledAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([businessId, start])
+  @@index([status])
+}
+
+model Closure {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  date       String // YYYY-MM-DD, firma zamknięta cały dzień
+  note       String?
+
+  @@unique([businessId, date])
+}
