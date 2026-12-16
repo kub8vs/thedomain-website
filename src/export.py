@@ -46,6 +46,8 @@ html = f'''<!doctype html>
 window.__mount(document.getElementById('tpl'), document.getElementById('root'), Component);
 </script>
 <script>{site_js}</script>
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 '''
