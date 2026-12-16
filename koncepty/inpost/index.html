@@ -424,5 +424,6 @@ function tick(){requestAnimationFrame(tick);if(scrollY===sy)return;sy=scrollY;
 tick();
 let n=0;imgs.forEach(im=>im.addEventListener('load',()=>{if(++n%20===0||n===imgs.length){last=-1;sy=-1}}));
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
