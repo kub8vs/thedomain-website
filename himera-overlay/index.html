@@ -205,7 +205,7 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
         <div class="seg" id="os"><button data-os="win" class="on">Windows</button><button data-os="mac">Mac</button></div>
         <div class="seg" id="res" style="margin-left:8px"><button data-w="1280">720p</button><button data-w="1920" class="on">1080p</button><button data-w="2560">1440p</button><button data-w="3840">4K</button></div>
         <button class="big" id="dl">Pobierz plik scen <span>HIMERA.json</span></button>
-        <p class="note">Nakładki same dopasowują się do rozmiaru ekranu, więc wszystko od razu wypełnia cały kadr.<br>W środku: Start, Just Chatting, Gaming, Gaming z gościem, Ekipa 1–4, wersje z Moly, Zaraz wracam i Koniec.<br>Przejście z BMW: <a href="o/himera-przejscie.webm" download>pobierz plik</a>, potem w OBS <b>Przejścia scen → + → Stinger</b>, punkt przejścia 1000 ms.</p>
+        <p class="note">Nakładki same dopasowują się do rozmiaru ekranu, więc wszystko od razu wypełnia cały kadr.<br>W środku: Start, Just Chatting, Gaming, Gaming z gościem, Ekipa 1–4, wersje z Moly, Zaraz wracam i Koniec.<br>Przejście z BMW jest już w pliku scen. <a href="o/himera-przejscie.webm" download>Pobierz film przejścia</a> i włóż go do folderu <b>C:\HIMERA</b> (Windows) albo <b>/Users/Shared/HIMERA</b> (Mac, w Finderze: Macintosh HD → Użytkownicy → Wspólne).</p>
       </div>
     </div>
   </section>
@@ -484,7 +484,8 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
     [1, 2, 3, 4].forEach(function (n) { scene('Ekipa ' + n, [['Gra', 313, 312, 1294, 728], ['Kamera', EK[n][0], 40, EK[n][1], EK[n][2]], ov('Ekipa ' + n, 'ekipa-' + n)]); });
     scene('Zaraz wracam', [ov('Zaraz wracam', 'zaraz-wracam', true)]);
     scene('Koniec', [ov('Koniec', 'koniec', true)]);
-    return { name: 'HIMERA', current_scene: 'Start', current_program_scene: 'Start', scene_order: order, sources: sources, groups: [], quick_transitions: [], transitions: [], saved_projectors: [], transition_duration: 300, preview_locked: false, scaling_enabled: false, scaling_level: 0, scaling_off_x: 0, scaling_off_y: 0, modules: {}, resolution: { x: RW, y: RH } };
+    var STINGER = OS === 'mac' ? '/Users/Shared/HIMERA/himera-przejscie.webm' : 'C:/HIMERA/himera-przejscie.webm';
+    return { name: 'HIMERA', current_scene: 'Start', current_program_scene: 'Start', scene_order: order, sources: sources, groups: [], quick_transitions: [], transitions: [{ name: 'BMW Himera', id: 'obs_stinger_transition', settings: { path: STINGER, tp_type: 0, transition_point: 1000, audio_monitoring: 0, audio_fade_style: 0, hw_decode: true } }], current_transition: 'BMW Himera', saved_projectors: [], transition_duration: 300, preview_locked: false, scaling_enabled: false, scaling_level: 0, scaling_off_x: 0, scaling_off_y: 0, modules: {}, resolution: { x: RW, y: RH } };
   }
   $('#dl').onclick = function () {
     var blob = new Blob([JSON.stringify(buildObs(), null, 2)], { type: 'application/json' });
