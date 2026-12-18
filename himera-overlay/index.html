@@ -48,6 +48,8 @@ h2 small{font:500 12px "IBM Plex Mono",monospace;color:var(--red2);letter-spacin
 .seg button.on{background:var(--tx);color:#000}
 .big{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:22px 26px;background:var(--red);color:#fff;border-radius:999px;font:400 26px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;transition:.2s}
 .big:hover{background:var(--red2);transform:translateY(-1px)}
+.cmd{margin-top:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.18);border-radius:14px;font:500 12px/1.5 "IBM Plex Mono",monospace;word-break:break-all;user-select:all}
+body.mac .iw,body:not(.mac) .im{display:none}
 .big span{font:500 12px "IBM Plex Mono",monospace;opacity:.8}
 .note{color:var(--dim);font-size:14px;margin-top:14px}
 .note a{color:var(--mut)}
@@ -195,17 +197,20 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
     <div class="obs">
       <div>
         <ol>
-          <li><span>Wybierz swój komputer i rozdzielczość streamu (ta sama co w OBS: Ustawienia → Wideo → Rozdzielczość bazowa), potem kliknij <b>Pobierz plik scen</b>.</span></li>
-          <li><span>W OBS na górze: <b>Kolekcja scen → Importuj</b>, wskaż pobrany plik i kliknij <b>Importuj</b>.</span></li>
-          <li><span>Znowu <b>Kolekcja scen</b> i wybierz <b>HIMERA</b>. Pojawią się wszystkie sceny.</span></li>
+          <li><span>Zamknij OBS. Wybierz swój komputer i rozdzielczość streamu (ta sama co w OBS: Ustawienia → Wideo → Rozdzielczość bazowa).</span></li>
+          <li class="iw"><span><b>Windows:</b> kliknij <b>Zainstaluj w OBS</b> i otwórz pobrany plik. Jeśli wyskoczy niebieskie okno, kliknij <b>Więcej informacji → Uruchom mimo to</b>.</span></li>
+          <li class="im"><span><b>Mac:</b> kliknij <b>Skopiuj komendę</b>, otwórz aplikację <b>Terminal</b>, wklej (Cmd+V) i naciśnij Enter.</span></li>
+          <li><span>OBS otworzy się sam z kolekcją <b>HIMERA</b>, wszystkimi scenami i przejściem BMW.</span></li>
           <li><span>Dwuklik na źródło <b>Kamera</b> i wybierz swoją kamerkę. Tak samo <b>Gra</b>. Wystarczy raz, działa we wszystkich scenach.</span></li>
         </ol>
       </div>
       <div>
         <div class="seg" id="os"><button data-os="win" class="on">Windows</button><button data-os="mac">Mac</button></div>
         <div class="seg" id="res" style="margin-left:8px"><button data-w="1280">720p</button><button data-w="1920" class="on">1080p</button><button data-w="2560">1440p</button><button data-w="3840">4K</button></div>
-        <button class="big" id="dl">Pobierz plik scen <span>HIMERA.json</span></button>
-        <p class="note">Nakładki same dopasowują się do rozmiaru ekranu, więc wszystko od razu wypełnia cały kadr.<br>W środku: Start, Just Chatting, Gaming, Gaming z gościem, Ekipa 1–4, wersje z Moly, Zaraz wracam i Koniec.<br>Przejście z BMW jest już w pliku scen. <a href="o/himera-przejscie.webm" download>Pobierz film przejścia</a> i włóż go do folderu <b>C:\HIMERA</b> (Windows) albo <b>/Users/Shared/HIMERA</b> (Mac, w Finderze: Macintosh HD → Użytkownicy → Wspólne).</p>
+        <button class="big" id="inst">Zainstaluj w OBS <span id="instSub">jedno kliknięcie</span></button>
+        <div id="macCmd" class="cmd" hidden><code id="macCode"></code></div>
+        <p class="note">Wolisz ręcznie? <a href="#" id="dl">Pobierz sam plik scen</a> i w OBS: Kolekcja scen → Importuj.</p>
+        <p class="note">Nakładki same dopasowują się do rozmiaru ekranu, więc wszystko od razu wypełnia cały kadr.<br>W środku: Start, Just Chatting, Gaming, Gaming z gościem, Ekipa 1–4, wersje z Moly, Zaraz wracam i Koniec.<br>Instalator robi kopię starej kolekcji HIMERA, jeśli już była. Przy ręcznym imporcie <a href="o/himera-przejscie.webm" download>pobierz film przejścia</a> do <b>C:\HIMERA</b> (Windows) albo <b>/Users/Shared/HIMERA</b> (Mac).</p>
       </div>
     </div>
   </section>
@@ -228,6 +233,7 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
 <div class="modal" id="modal"><div class="box"><div class="top"><b id="mTitle"></b><button class="btn" id="mClose">Zamknij</button></div><div class="scr" id="mScr"></div><p class="note">Podgląd pokazuje zapisane ustawienia. Szare pola to miejsca na kamerę i grę.</p></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="o/obs-build.js"></script>
 <script>
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -447,52 +453,35 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
   var OS = 'win', RW = 1920;
   $$('#res button').forEach(function (b) { b.onclick = function () { RW = +b.getAttribute('data-w'); $$('#res button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
   $$('#os button').forEach(function (b) { b.onclick = function () { OS = b.getAttribute('data-os'); $$('#os button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
-  function uuid() { return (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); })); }
-  function buildObs() {
-    var sources = [], byName = {}, order = [], K = RW / 1920, RH = Math.round(1080 * K), r = function (v) { return Math.round((v || 0) * K); };
-    function src(name, id, settings) {
-      var s = { id: id, versioned_id: id, name: name, uuid: uuid(), settings: settings || {}, enabled: true, flags: 0, mixers: 255, volume: 1, balance: 0.5, muted: false, sync: 0, push_to_mute: false, push_to_talk: false, monitoring_type: 0, deinterlace_mode: 0, deinterlace_field_order: 0, private_settings: {}, hotkeys: {}, filters: [] };
-      sources.push(s); byName[name] = s; return s;
-    }
-    function web(name, file, restart) {
-      return src(name, 'browser_source', { url: url(file), width: RW, height: RH, is_local_file: false, fps_custom: true, fps: 60, reroute_audio: false, shutdown: !!restart, restart_when_active: !!restart, css: 'body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }' });
-    }
-    src('Kamera', OS === 'mac' ? 'av_capture_input_v2' : 'dshow_input', {});
-    if (OS === 'mac') src('Gra', 'screen_capture', {}); else src('Gra', 'game_capture', { capture_mode: 'any_fullscreen' });
-    web('MOLY · animacje', 'moly/rotacja');
-    function item(name, k, x, y, w, h) {
-      var s = byName[name];
-      return { name: name, source_uuid: s.uuid, visible: true, locked: false, rot: 0, pos: { x: r(x), y: r(y) }, scale: { x: 1, y: 1 }, align: 5,
-        bounds_type: w ? 2 : 0, bounds_align: 0, bounds_crop: false, bounds: { x: r(w), y: r(h) }, crop_left: 0, crop_top: 0, crop_right: 0, crop_bottom: 0,
-        id: k, group_item_backup: false, scale_filter: 'disable', blend_method: 'default', blend_type: 'normal', show_transition: { duration: 0 }, hide_transition: { duration: 0 }, private_settings: {} };
-    }
-    function scene(name, parts) {
-      var items = parts.map(function (p, i) { return item(p[0], i + 1, p[1], p[2], p[3], p[4]); });
-      src(name, 'scene', { id_counter: items.length, custom_size: false, items: items });
-      byName[name].mixers = 0; order.push({ name: name });
-    }
-    function ov(sceneName, file, restart) { web('Nakładka · ' + sceneName, file, restart); return ['Nakładka · ' + sceneName]; }
-    var CAMFULL = ['Kamera', 0, 0, 1920, 1080], GAME = ['Gra', 0, 0, 1920, 1080];
-    scene('Start', [ov('Start', 'start', true)]);
-    scene('Just Chatting', [CAMFULL, ov('Just Chatting', 'just-chatting')]);
-    scene('Just Chatting × Moly', [CAMFULL, ov('Just Chatting × Moly', 'just-chatting-moly'), ['MOLY · animacje']]);
-    scene('Gaming', [GAME, ['Kamera', 1496, 40, 384, 216], ov('Gaming', 'gaming')]);
-    scene('Gaming · ostre rogi', [GAME, ['Kamera', 1496, 40, 384, 216], ov('Gaming · ostre rogi', 'gaming-kwadrat')]);
-    scene('Gaming z gościem', [GAME, ['Kamera', 1400, 40, 480, 270], ov('Gaming z gościem', 'gaming-2')]);
-    scene('Gaming z gościem × Moly', [GAME, ['Kamera', 1400, 40, 480, 270], ov('Gaming z gościem × Moly', 'gaming-2-moly'), ['MOLY · animacje']]);
-    var EK = { 1: [736, 448, 252], 2: [502, 448, 252], 3: [268, 448, 252], 4: [50, 440, 248] };
-    [1, 2, 3, 4].forEach(function (n) { scene('Ekipa ' + n, [['Gra', 313, 312, 1294, 728], ['Kamera', EK[n][0], 40, EK[n][1], EK[n][2]], ov('Ekipa ' + n, 'ekipa-' + n)]); });
-    scene('Zaraz wracam', [ov('Zaraz wracam', 'zaraz-wracam', true)]);
-    scene('Koniec', [ov('Koniec', 'koniec', true)]);
-    var STINGER = OS === 'mac' ? '/Users/Shared/HIMERA/himera-przejscie.webm' : 'C:/HIMERA/himera-przejscie.webm';
-    return { name: 'HIMERA', current_scene: 'Start', current_program_scene: 'Start', scene_order: order, sources: sources, groups: [], quick_transitions: [], transitions: [{ name: 'BMW Himera', id: 'obs_stinger_transition', settings: { path: STINGER, tp_type: 0, transition_point: 1000, audio_monitoring: 0, audio_fade_style: 0, hw_decode: true } }], current_transition: 'BMW Himera', saved_projectors: [], transition_duration: 300, preview_locked: false, scaling_enabled: false, scaling_level: 0, scaling_off_x: 0, scaling_off_y: 0, modules: {}, resolution: { x: RW, y: RH } };
+  function instUrl() { return location.origin + '/api/install?os=' + (OS === 'mac' ? 'mac' : 'bat') + '&w=' + RW; }
+  function macCmd() { return 'curl -fsSL "' + instUrl() + '" | bash'; }
+  function refreshInst() {
+    document.body.classList.toggle('mac', OS === 'mac');
+    $('#inst').firstChild.nodeValue = OS === 'mac' ? 'Skopiuj komendę ' : 'Zainstaluj w OBS ';
+    $('#instSub').textContent = OS === 'mac' ? 'do Terminala' : 'jedno kliknięcie';
+    $('#macCmd').hidden = OS !== 'mac'; $('#macCode').textContent = macCmd();
   }
-  $('#dl').onclick = function () {
+  $$('#res button, #os button').forEach(function (b) { b.addEventListener('click', refreshInst); });
+  $('#inst').onclick = function () {
+    if (OS === 'mac') {
+      var t = macCmd();
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Skopiowane. Wklej w Terminalu i naciśnij Enter.'); }, function () { toast('Zaznacz komendę poniżej i skopiuj ją.'); });
+    } else {
+      var a = document.createElement('a'); a.href = instUrl(); a.download = 'Zainstaluj-HIMERA-OBS.bat';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast('Pobrane. Zamknij OBS i otwórz plik Zainstaluj-HIMERA-OBS.');
+    }
+  };
+  function buildObs() { return window.HIMERA_OBS(OS, RW, BASE); }
+  $('#dl').onclick = function (e) {
+    e.preventDefault();
     var blob = new Blob([JSON.stringify(buildObs(), null, 2)], { type: 'application/json' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'HIMERA-' + (OS === 'mac' ? 'mac' : 'windows') + '-' + RW + '.json';
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     toast('Pobrane. Teraz w OBS: Kolekcja scen → Importuj.');
   };
+
+  refreshInst();
 
   /* ---------- start ---------- */
   function load() {
