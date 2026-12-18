@@ -208,7 +208,7 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
   </section>
 
   <section id="ustawienia">
-    <div class="sh"><h2><small>03</small>Ustawienia</h2><p>Zmień, kliknij Zapisz na dole. Na streamie pojawi się w ciągu minuty.</p></div>
+    <div class="sh"><h2><small>03</small>Ustawienia</h2><p>Zmień, kliknij Zapisz na dole. Na streamie pojawi się po kilkunastu sekundach.</p></div>
     <div id="sets"></div>
   </section>
 
@@ -427,7 +427,7 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
       .then(function (j) {
         ORIG = snap(); S.stamp = j.stamp;
         try { localStorage.setItem('himera_last', JSON.stringify({ stamp: j.stamp, himera: S.himera, moly: S.moly })); } catch (e) {}
-        changed(); toast('Zapisane. Na streamie w ciągu minuty.');
+        changed(); toast('Zapisane. Na streamie za kilkanaście sekund.');
       })
       .catch(function (e) { if (e.message === 'pin') { showGate('PIN się zmienił. Wpisz nowy.'); } else toast('Nie udało się zapisać. Spróbuj jeszcze raz.'); })
       .then(function () { btn.disabled = false; btn.textContent = 'Zapisz'; });
