@@ -49,7 +49,8 @@ h2 small{font:500 12px "IBM Plex Mono",monospace;color:var(--red2);letter-spacin
 .big{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:22px 26px;background:var(--red);color:#fff;border-radius:999px;font:400 26px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;transition:.2s}
 .big:hover{background:var(--red2);transform:translateY(-1px)}
 .cmd{margin-top:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.18);border-radius:14px;font:500 12px/1.5 "IBM Plex Mono",monospace;word-break:break-all;user-select:all}
-body.mac .iw,body:not(.mac) .im{display:none}
+.live{display:flex;gap:18px;margin:0 0 18px}.live label{flex:1;font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mu,#999)}.live .port{flex:0 0 90px}
+#obsPick{margin-top:26px}.man summary{cursor:pointer}.man .seg{margin-bottom:6px}
 .big span{font:500 12px "IBM Plex Mono",monospace;opacity:.8}
 .note{color:var(--dim);font-size:14px;margin-top:14px}
 .note a{color:var(--mut)}
@@ -193,24 +194,35 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
   </div>
 
   <section id="obs">
-    <div class="sh"><h2><small>01</small>Wgraj do OBS</h2><p>Robisz to tylko raz. Potem OBS sam bierze wszystko z tej strony.</p></div>
+    <div class="sh"><h2><small>01</small>Wgraj do OBS</h2><p>Robisz to raz, możesz nawet w trakcie streamu. OBS się nie restartuje, a scena na wizji zostaje ta sama.</p></div>
     <div class="obs">
       <div>
         <ol>
-          <li><span>Zamknij OBS. Wybierz swój komputer i rozdzielczość streamu (ta sama co w OBS: Ustawienia → Wideo → Rozdzielczość bazowa).</span></li>
-          <li class="iw"><span><b>Windows:</b> kliknij <b>Zainstaluj w OBS</b> i otwórz pobrany plik. Jeśli wyskoczy niebieskie okno, kliknij <b>Więcej informacji → Uruchom mimo to</b>.</span></li>
-          <li class="im"><span><b>Mac:</b> kliknij <b>Skopiuj komendę</b>, otwórz aplikację <b>Terminal</b>, wklej (Cmd+V) i naciśnij Enter.</span></li>
-          <li><span>OBS otworzy się sam z kolekcją <b>HIMERA</b>, wszystkimi scenami i przejściem BMW.</span></li>
-          <li><span>Dwuklik na źródło <b>Kamera</b> i wybierz swoją kamerkę. Tak samo <b>Gra</b>. Wystarczy raz, działa we wszystkich scenach.</span></li>
+          <li><span>W OBS na górze: <b>Narzędzia → Ustawienia serwera WebSocket</b>. Zaznacz <b>Włącz serwer WebSocket</b> i kliknij <b>Zastosuj</b>. Potem <b>Pokaż informacje o połączeniu</b> i skopiuj hasło.</span></li>
+          <li><span>Wklej hasło obok i kliknij <b>Połącz z OBS</b>. Najlepiej w Chrome. Jeśli przeglądarka zapyta o urządzenia w sieci lokalnej, kliknij <b>Zezwól</b>.</span></li>
+          <li><span>Wybierz z listy swoją kamerkę i grę, potem <b>Dodaj sceny</b>. W OBS pojawią się sceny <b>HIMERA · …</b>.</span></li>
+          <li><span>Przejście BMW, też raz: <a href="o/himera-przejscie.webm" download>pobierz film</a>, w OBS w okienku <b>Przejścia scen</b> kliknij <b>+ → Stinger</b>, wskaż film i wpisz punkt przejścia <b>1000</b> ms.</span></li>
         </ol>
       </div>
       <div>
-        <div class="seg" id="os"><button data-os="win" class="on">Windows</button><button data-os="mac">Mac</button></div>
-        <div class="seg" id="res" style="margin-left:8px"><button data-w="1280">720p</button><button data-w="1920" class="on">1080p</button><button data-w="2560">1440p</button><button data-w="3840">4K</button></div>
-        <button class="big" id="inst">Zainstaluj w OBS <span id="instSub">jedno kliknięcie</span></button>
-        <div id="macCmd" class="cmd" hidden><code id="macCode"></code></div>
-        <p class="note">Wolisz ręcznie? <a href="#" id="dl">Pobierz sam plik scen</a> i w OBS: Kolekcja scen → Importuj.</p>
-        <p class="note">Nakładki same dopasowują się do rozmiaru ekranu, więc wszystko od razu wypełnia cały kadr.<br>W środku: Start, Just Chatting, Gaming, Gaming z gościem, Ekipa 1–4, wersje z Moly, Zaraz wracam i Koniec.<br>Instalator robi kopię starej kolekcji HIMERA, jeśli już była. Przy ręcznym imporcie <a href="o/himera-przejscie.webm" download>pobierz film przejścia</a> do <b>C:\HIMERA</b> (Windows) albo <b>/Users/Shared/HIMERA</b> (Mac).</p>
+        <div class="live">
+          <label>Hasło z OBS<input id="obsPass" type="text" autocomplete="off" spellcheck="false" placeholder="wklej hasło"></label>
+          <label class="port">Port<input id="obsPort" type="text" value="4455" inputmode="numeric"></label>
+        </div>
+        <button class="big" id="obsGo">Połącz z OBS <span id="obsSub">bez restartu</span></button>
+        <div id="obsPick" hidden>
+          <div class="live">
+            <label>Kamerka<select id="obsCam"></select></label>
+            <label>Gra / ekran<select id="obsGame"></select></label>
+          </div>
+          <button class="big" id="obsAdd">Dodaj sceny <span id="obsRes"></span></button>
+        </div>
+        <p class="note" id="obsMsg"></p>
+        <details class="note man"><summary>Wolisz plik do importu?</summary>
+          <div style="margin-top:12px"><div class="seg" id="os"><button data-os="win" class="on">Windows</button><button data-os="mac">Mac</button></div>
+          <div class="seg" id="res" style="margin-left:8px"><button data-w="1280">720p</button><button data-w="1920" class="on">1080p</button><button data-w="2560">1440p</button><button data-w="3840">4K</button></div></div>
+          <p><a href="#" id="dl">Pobierz plik scen</a>, potem w OBS: Kolekcja scen → Importuj. Import przełącza kolekcję, więc rób to poza streamem.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -234,6 +246,7 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
 <div class="toast" id="toast"></div>
 
 <script src="o/obs-build.js"></script>
+<script src="o/obs-live.js"></script>
 <script>
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -453,25 +466,44 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
   var OS = 'win', RW = 1920;
   $$('#res button').forEach(function (b) { b.onclick = function () { RW = +b.getAttribute('data-w'); $$('#res button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
   $$('#os button').forEach(function (b) { b.onclick = function () { OS = b.getAttribute('data-os'); $$('#os button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
-  function instUrl() { return location.origin + '/api/install?os=' + (OS === 'mac' ? 'mac' : 'bat') + '&w=' + RW; }
-  function macCmd() { return 'curl -fsSL "' + instUrl() + '" | bash'; }
-  function refreshInst() {
-    document.body.classList.toggle('mac', OS === 'mac');
-    $('#inst').firstChild.nodeValue = OS === 'mac' ? 'Skopiuj komendę ' : 'Zainstaluj w OBS ';
-    $('#instSub').textContent = OS === 'mac' ? 'do Terminala' : 'jedno kliknięcie';
-    $('#macCmd').hidden = OS !== 'mac'; $('#macCode').textContent = macCmd();
+  /* ---------- połączenie z OBS na żywo ---------- */
+  var OBSC = null;
+  try { $('#obsPass').value = localStorage.getItem('himera_obs_pass') || ''; } catch (e) {}
+  function omsg(t) { $('#obsMsg').textContent = t; }
+  function oerr(e) {
+    var m = e && e.message;
+    if (m === 'auth') return 'Złe hasło. Skopiuj je jeszcze raz z OBS (Pokaż informacje o połączeniu).';
+    if (m === 'needpass') return 'OBS chce hasła. Wklej je w pole Hasło z OBS.';
+    if (m === 'noconn') return 'Nie mogę połączyć się z OBS. Sprawdź, czy OBS jest włączony na tym komputerze i czy serwer WebSocket jest zaznaczony. Na Safari to nie działa, otwórz panel w Chrome.';
+    return 'Coś poszło nie tak: ' + m;
   }
-  $$('#res button, #os button').forEach(function (b) { b.addEventListener('click', refreshInst); });
-  $('#inst').onclick = function () {
-    if (OS === 'mac') {
-      var t = macCmd();
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Skopiowane. Wklej w Terminalu i naciśnij Enter.'); }, function () { toast('Zaznacz komendę poniżej i skopiuj ją.'); });
-    } else {
-      var a = document.createElement('a'); a.href = instUrl(); a.download = 'Zainstaluj-HIMERA-OBS.bat';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      toast('Pobrane. Zamknij OBS i otwórz plik Zainstaluj-HIMERA-OBS.');
-    }
+  function fillSel(sel, s, guess) {
+    var h = '<option value="">nie dodawaj</option>';
+    s.list.forEach(function (x) { h += '<option' + (x.name === guess ? ' selected' : '') + '>' + x.label.replace(/</g, '&lt;') + '</option>'; });
+    $(sel).innerHTML = h;
+    s.list.forEach(function (x, i) { $(sel).options[i + 1].value = x.name; });
+  }
+  $('#obsGo').onclick = function () {
+    var btn = this, pass = $('#obsPass').value.trim(), port = parseInt($('#obsPort').value, 10) || 4455;
+    btn.disabled = true; omsg('Łączę z OBS…');
+    window.HIMERA_OBS_LIVE.connect(port, pass).then(function (c) {
+      OBSC = c; try { localStorage.setItem('himera_obs_pass', pass); } catch (e) {}
+      return c.sources();
+    }).then(function (s) {
+      fillSel('#obsCam', s, s.cam); fillSel('#obsGame', s, s.game);
+      $('#obsPick').hidden = false; $('#obsRes').textContent = s.w + '×' + s.h; $('#obsSub').textContent = 'połączono';
+      omsg('Połączono. Sprawdź kamerkę i grę, potem Dodaj sceny.');
+    }).catch(function (e) { omsg(oerr(e)); }).then(function () { btn.disabled = false; });
   };
+  $('#obsAdd').onclick = function () {
+    if (!OBSC) return;
+    var btn = this; btn.disabled = true;
+    OBSC.install({ cam: $('#obsCam').value, game: $('#obsGame').value, base: BASE }, function (t) { omsg('Dodaję ' + t); }).then(function (r) {
+      omsg('Gotowe. Nowe sceny: ' + r.added + ', odświeżone: ' + r.updated + '. Scena na wizji się nie zmieniła.' + (r.stinger ? '' : ' Zostało tylko dodać przejście BMW (punkt 4).'));
+      toast('Sceny są w OBS.');
+    }).catch(function (e) { omsg(oerr(e)); }).then(function () { btn.disabled = false; });
+  };
+
   function buildObs() { return window.HIMERA_OBS(OS, RW, BASE); }
   $('#dl').onclick = function (e) {
     e.preventDefault();
@@ -480,8 +512,6 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     toast('Pobrane. Teraz w OBS: Kolekcja scen → Importuj.');
   };
-
-  refreshInst();
 
   /* ---------- start ---------- */
   function load() {
