@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>HIMERA · Ekipa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- tło z otworami na kamerki i grę (liczone w skrypcie) -->
+  <div class="bg" id="bg">
+    <div class="bg__glow bg__glow--a" style="left:400px;top:500px"></div>
+    <div class="bg__glow bg__glow--b" style="left:-300px;top:-400px"></div>
+    <div class="bg__grid"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div id="cams"></div>
+
+  <!-- ekran z grą 1294×728 @ 313,312 -->
+  <div class="sq-game" id="game" data-in="0.2">
+    <div class="camhole">GRA / EKRAN<b>1294 × 728</b>X 313 · Y 312</div>
+    <div class="ring"></div>
+  </div>
+
+  <!-- lewa kolumna: logo, kod, social -->
+  <div class="glass abs sq-side" style="left:40px;top:312px;width:253px;height:728px" data-in="0.35">
+    <img class="wm" src="assets/himera-wordmark-silver.webp" alt="HIMERA" style="height:34px">
+    <div class="sq-live"><i class="dot"></i>LIVE <span class="tab" data-uptime>0:00:00</span></div>
+    <div class="sq-rule"></div>
+    <div class="kicker" data-c="promo"></div>
+    <div class="pct silver sq-pct" data-c="pct"></div>
+    <div class="promo__ln"><b data-c="line"></b></div>
+    <div class="coupon sq-coupon"><span class="kicker">Twój kod</span><span class="coupon__c" data-c="code"></span></div>
+    <div class="qr__code sq-qr" data-qr></div>
+    <div class="sq-shop" data-c="shop"></div>
+    <div class="sq-rule"></div>
+    <div class="sq-so" data-socials></div>
+  </div>
+
+  <!-- prawa kolumna: czat -->
+  <div class="gchat chat sq-chat" style="left:1627px;top:312px;width:253px;height:728px" data-chat data-in="0.45"><div class="chat__list"></div></div>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+  (function () {
+    var C = H.cfg, sq = C.squad || {};
+    var n = Math.max(1, Math.min(4, parseInt(H.get('cams', 3), 10) || 3));
+    var names = (H.get('names', '') ? H.get('names', '').split(',') : (sq.names || ['Bruno', 'Gość 1', 'Gość 2', 'Gość 3']));
+    var W = n === 4 ? 440 : 448, Hh = Math.round(W * 9 / 16), G = 20, Y = 40, R = 22;
+    var total = n * W + (n - 1) * G, x0 = Math.round((1920 - total) / 2);
+    function rr(x, y, w, h, r) {
+      return 'M' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + w) + ' ' + (y + r) + 'V' + (y + h - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + w - r) + ' ' + (y + h) +
+        'H' + (x + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + x + ' ' + (y + h - r) + 'V' + (y + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r) + ' ' + y + 'Z';
+    }
+    var path = 'M0 0H1920V1080H0Z ' + rr(313, 312, 1294, 728, 24), html = '';
+    for (var i = 0; i < n; i++) {
+      var x = x0 + i * (W + G);
+      path += ' ' + rr(x, Y, W, Hh, R);
+      html += '<div class="sq-cam' + (i === 0 ? ' is-main' : '') + '" style="left:' + x + 'px;top:' + Y + 'px;width:' + W + 'px;height:' + Hh + 'px" data-in="' + (0.1 + i * 0.08) + '">' +
+        '<div class="camhole" style="font-size:11px;gap:6px">KAMERA ' + (i + 1) + '<b style="font-size:22px">' + W + ' × ' + Hh + '</b>X ' + x + ' · Y ' + Y + '</div>' +
+        '<div class="ring"></div>' +
+        '<div class="sq-tag">' + (i === 0 ? '<i class="dot"></i>' : '<i class="sq-num">' + (i + 1) + '</i>') + '<span>' + H.esc(names[i] || ('Gość ' + i)) + '</span></div></div>';
+    }
+    H.$('#bg').style.clipPath = "path(evenodd, '" + path + "')";
+    H.$('#cams').innerHTML = html;
+  })();
+  H.boot();
+  H.chat({ fade: true, seed: 6 });
+</script>
+<script src="live.js"></script>
+</body>
+</html>

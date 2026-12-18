@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/o/config.js", "destination": "/api/config?fmt=js" },
+    { "source": "/o/moly/moly-config.js", "destination": "/api/config?fmt=js" }
+  ],
+  "headers": [
+    { "source": "/o/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

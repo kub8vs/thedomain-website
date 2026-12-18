@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>HIMERA · Gaming</title>
+<link rel="stylesheet" href="style.css">
+<style>.gcam,.gcam .camhole,.gcam .ring,.gcam__orbit{border-radius:0!important}.vf i{border-radius:0!important}</style>
+</head>
+<body>
+<div id="stage">
+  <div class="gm-bg"></div>
+
+  <!-- kamera 384×216 @ 1496,40 (przezroczysta) -->
+  <div class="gcam" data-in="0.1">
+    <div class="camhole" style="font-size:11px;gap:6px">KAMERA<b style="font-size:24px">384 × 216</b>X 1496 · Y 40</div>
+    <div class="ring ring--glow"></div>
+    <div class="ring"></div>
+    <div class="gcam__orbit"></div>
+    <div class="vf"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="glass gbar2" data-in="0.25">
+    <div class="emb"><div class="emb__in"><img src="assets/himera-logo-chrome.webp" alt=""></div></div>
+    <div class="gbar2__mid">
+      <img class="wm" src="assets/himera-wordmark-silver.webp" alt="HIMERA">
+      <div class="gbar2__ig"><i data-icon="ig"></i><span data-c="sig"></span></div>
+    </div>
+    <div class="gbar2__r"><div class="gbar2__live"><i class="dot"></i>LIVE</div><div class="gbar2__up tab" data-uptime>0:00:00</div></div>
+  </div>
+
+  <div class="gchat chat" style="top:408px;height:632px" data-chat data-in="0.35"><div class="chat__list"></div></div>
+
+  <!-- karta promo, wjeżdża co X minut -->
+  <div class="glass gpromo promo promo--sm shim" data-gpromo>
+    <div class="promo__l">
+      <div class="kicker" data-c="promo"></div>
+      <div class="pct silver" data-c="pct"></div>
+      <div class="promo__ln"><b data-c="line"></b> · <span data-c="shop"></span></div>
+    </div>
+    <div class="coupon"><span class="kicker">Twój kod</span><span class="coupon__c" data-c="code"></span></div>
+    <div class="tbar"><i></i></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+  H.$$('[data-icon]').forEach(function (e) { e.innerHTML = H.icon(e.getAttribute('data-icon')); });
+  H.boot();
+  H.chat({ fade: true, seed: 6 });
+  (function () {
+    var C = H.cfg, card = H.$('[data-gpromo]');
+    var show = (C.promoShowSeconds || 15) * 1000, every = Math.max(1, C.promoEveryMinutes || 10) * 60000;
+    card.style.setProperty('--dur', show / 1000 + 's');
+    function run() {
+      card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+      setTimeout(function () { card.classList.remove('show'); }, show);
+    }
+    var first = H.has('demo') || H.has('preview') ? 1500 : 60000;
+    if (H.has('promo')) first = 300; // ?promo = karta od razu (do testu)
+    setTimeout(function () { run(); setInterval(run, every); }, first);
+  })();
+</script>
+<script src="live.js"></script>
+</body>
+</html>

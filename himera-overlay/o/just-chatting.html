@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>HIMERA · Just Chatting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- kamera na pełny ekran 1920×1080 @ 0,0 (pod overlayem) -->
+  <div class="camhole camhole--full">KAMERA<b>1920 × 1080</b>X 0 · Y 0</div>
+  <div class="fs-shade"></div>
+
+  <!-- góra: logo + LIVE, po prawej Kick i godzina -->
+  <div class="fs-top" data-in="0.15">
+    <img class="wm wm--xl" src="assets/himera-wordmark-silver.webp" alt="HIMERA">
+    <div class="pill"><i class="dot"></i>LIVE</div>
+  </div>
+  <div class="fs-tr pill" data-in="0.25"><span>KICK.COM/<span data-c="channel"></span></span><i class="fs-sep"></i><span class="tab" data-clock>00:00</span></div>
+
+  <!-- powiadomienie -->
+  <div class="glass abs toast fs-toast" data-toast>
+    <div class="toast__ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r=".6" fill="#fff"/><circle cx="14.5" cy="14.5" r=".6" fill="#fff"/></svg></div>
+    <div><div class="toast__t"></div><div class="toast__x"></div></div>
+    <div class="toast__bar"><i></i></div>
+  </div>
+
+  <!-- czat po prawej, wiadomości znikają po czasie -->
+  <div class="gchat chat" style="left:1488px;top:150px;width:392px;height:890px" data-chat data-in="0.35"><div class="chat__list"></div></div>
+
+  <!-- wąski baner na dole -->
+  <div class="glass abs bn bn--slim shim" style="left:40px;top:916px;width:840px;height:124px" data-banner data-moly data-in="0.5">
+    <div class="bn__slides"></div>
+    <div class="car__foot"><div class="car__bar"><i></i></div><div class="car__dots"></div></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+  H.boot();
+  H.chat({ fade: true, seed: 7 });
+</script>
+<script src="live.js"></script>
+</body>
+</html>

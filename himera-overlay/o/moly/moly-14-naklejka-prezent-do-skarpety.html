@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>MOLY · 14-naklejka-prezent-do-skarpety</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}video.on{opacity:1}</style></head>
+<body><video id="v" src="anim/14-naklejka-prezent-do-skarpety.webm" muted playsinline preload="auto"></video>
+<script src="moly-config.js"></script>
+<script>
+(function () {
+  var C = window.MOLY || {}, key = '14-naklejka-prezent-do-skarpety', v = document.getElementById('v');
+  var q = new URLSearchParams(location.search);
+  var every = parseFloat(q.get('co') || (C.custom && C.custom[key]) || C.everyMinutes || 4) * 60000;
+  var first = parseFloat(q.get('start') || C.firstAfterSeconds || 20) * 1000;
+  if (q.has('test')) { every = 10000; first = 1000; }
+  function play() { try { v.currentTime = 0; } catch (e) {} v.classList.add('on'); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  v.addEventListener('ended', function () { v.classList.remove('on'); });
+  setTimeout(function () { play(); setInterval(play, every); }, first);
+})();
+</script><script src="../live.js"></script>
+</body></html>

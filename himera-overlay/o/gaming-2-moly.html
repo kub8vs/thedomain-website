@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>HIMERA × MOLY · Gaming 2</title>
+<link rel="stylesheet" href="style.css">
+<style>.gcam,.gcam .camhole,.gcam .ring,.gcam__orbit{border-radius:0!important}.vf i{border-radius:0!important}</style>
+<style>.gcam{left:1400px;width:480px!important;height:270px!important}.gbar2{left:1400px!important;top:342px!important;width:480px!important}.gchat{left:1400px!important;top:462px!important;width:480px!important;height:578px!important}</style>
+</head>
+<body>
+<div id="stage">
+  <div class="gm-bg"></div>
+
+  <!-- kamera 384×216 @ 1496,40 (przezroczysta) -->
+  <div class="gcam" data-in="0.1">
+    <div class="camhole" style="font-size:11px;gap:6px">KAMERA<b style="font-size:24px">480 × 270</b>X 1400 · Y 40</div>
+    <div class="ring ring--glow"></div>
+    <div class="ring"></div>
+    <div class="gcam__orbit"></div>
+    <div class="vf"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- kamera gościa 384×216 @ 40,40 (przezroczysta) -->
+  <div class="gcam" data-in="0.15" style="left:40px">
+    <div class="camhole" style="font-size:11px;gap:6px">KAMERA GOŚCIA<b style="font-size:24px">480 × 270</b>X 40 · Y 40</div>
+    <div class="ring ring--glow"></div>
+    <div class="ring"></div>
+    <div class="vf"><i></i><i></i><i></i><i></i></div>
+    <div class="sq-tag"><i class="sq-num">2</i><span id="g2name">Gość</span></div>
+  </div>
+
+  <div class="glass gbar2" data-in="0.25">
+    <div class="emb"><div class="emb__in"><img src="assets/himera-logo-chrome.webp" alt=""></div></div>
+    <div class="gbar2__mid">
+      <img class="wm" src="assets/himera-wordmark-silver.webp" alt="HIMERA">
+      <div class="gbar2__ig"><i data-icon="ig"></i><span data-c="sig"></span></div>
+    </div>
+    <div class="gbar2__r"><div class="gbar2__live"><i class="dot"></i>LIVE</div><div class="gbar2__up tab" data-uptime>0:00:00</div></div>
+  </div>
+
+  <div class="gchat chat" style="top:408px;height:632px" data-chat data-in="0.35"><div class="chat__list"></div></div>
+
+  <!-- MOLY + BMW na stałe w lewym dolnym rogu -->
+  <div style="position:absolute;left:40px;top:930px;width:720px;height:110px;pointer-events:none" data-moly></div>
+</div>
+
+<script src="config.js"></script>
+<script>/* scena MOLY: auto wjeżdża raz i zostaje na stałe */
+(function(){var c=window.HIMERA_CONFIG=window.HIMERA_CONFIG||{};c.moly=c.moly||{};c.moly.enabled=true;c.moly.firstAfterSeconds=1.5;c.moly.holdSeconds=1000000;c.moly.everyMinutes=20000;})();
+</script>
+<script src="shared.js"></script>
+<script>
+  H.$$('[data-icon]').forEach(function (e) { e.innerHTML = H.icon(e.getAttribute('data-icon')); });
+  H.boot();
+  H.chat({ fade: true, seed: 6 });
+</script>
+<script>try{var q=new URLSearchParams(location.search).get("name"),sq=(window.HIMERA_CONFIG||window.CONFIG||{}).squad;document.getElementById("g2name").textContent=q||(sq&&sq.names&&sq.names[1])||"Gość";}catch(e){}</script>
+<script>/* co 40 s błysk baneru i światła stopu */
+setInterval(function(){var c=document.querySelector('.moly-card'),t=document.querySelector('.moly-car__tail');if(!c)return;c.classList.remove('shine');void c.offsetWidth;c.classList.add('shine');if(t){t.classList.add('on');setTimeout(function(){t.classList.remove('on');},700);}setTimeout(function(){c.classList.remove('shine');},3000);},40000);
+</script>
+<script src="live.js"></script>
+</body>
+</html>

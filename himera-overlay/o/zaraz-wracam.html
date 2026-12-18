@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>HIMERA · Sceny</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="bg">
+    <div class="bg__glow bg__glow--a" style="left:-200px;top:300px"></div>
+    <div class="bg__glow bg__glow--b" style="left:900px;top:-500px"></div>
+    <div class="bg__grid"></div>
+    <div class="bigword" data-bigword></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="sc">
+    <div class="sc__k" data-in="0.15"><i class="dot"></i><span class="kicker" id="kick"></span></div>
+    <h1 class="sc__h"><span class="silver" id="ha" data-in="0.3"></span><span class="it" id="hb" data-in="0.45"></span></h1>
+    <div class="sc__sub" id="sub" data-in="0.6"></div>
+  </div>
+
+  <div class="cd" data-in="0.75"><div class="kicker">Wbijaj na sklep</div><div class="cd__n silver" style="font-size:84px;letter-spacing:-.03em" data-c="shop"></div></div>
+
+  <div class="soc" id="soc" data-in="0.75" style="display:none">
+    <div class="soc__i"><div class="kicker">Sklep</div><b class="silver" data-c="shop"></b></div>
+    <div class="soc__i"><div class="kicker">Instagram</div><b class="silver" data-c="ig"></b></div>
+    <div class="soc__i"><div class="kicker">Kick</div><b class="silver">/<span data-c="channel"></span></b></div>
+  </div>
+
+  <div class="glass abs bn bn--slim shim" style="left:80px;top:896px;width:840px;height:124px" data-banner data-in="0.9">
+    <div class="bn__slides"></div>
+    <div class="car__foot"><div class="car__bar"><i></i></div><div class="car__dots"></div></div>
+  </div>
+
+  <div class="glass abs head" style="left:1420px;top:40px;width:460px" data-in="0.4">
+    <img class="wm" src="assets/himera-wordmark-silver.webp" alt="HIMERA">
+    <div class="grow"></div>
+    <div class="kick"><i class="dot"></i>KICK</div>
+    <div class="clock tab" data-clock>00:00</div>
+  </div>
+  <div class="glass abs chat" style="left:1420px;top:140px;width:460px;height:880px" data-chat data-in="0.55">
+    <div class="chat__head"><span class="kicker">Czat na żywo</span><span class="chat__st" data-chat-status>DEMO</span></div>
+    <div class="chat__list"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+  (function () {
+    var C = H.cfg, name = H.get('scene', 'brb');
+    var s = (C.scenes || {})[name] || (C.scenes || {}).start || {};
+    H.$('#kick').textContent = s.kicker || '';
+    H.$('#ha').textContent = s.a || '';
+    H.$('#hb').textContent = s.b || '';
+    H.$('#sub').textContent = s.sub || '';
+    if (!s.sub) H.$('#sub').style.display = 'none';
+    // zaraz-wracam: bez odliczania
+    if (name === 'end' && !H.has('min')) { H.$('#cd').style.display = 'none'; H.$('#soc').style.display = 'flex'; H.$('#cd').removeAttribute('data-in'); }
+    else H.$('#soc').removeAttribute('data-in');
+  })();
+  H.boot();
+  H.chat({ seed: 10 });
+</script>
+<script src="live.js"></script>
+</body>
+</html>

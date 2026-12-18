@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HIMERA · Panel streamu</title>
+<link rel="icon" href="o/assets/himera-logo-chrome.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--bg2:#0d0d0e;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--tx:#f3f1ee;--mut:rgba(243,241,238,.55);--dim:rgba(243,241,238,.35);--red:#e0141d;--red2:#ff2e3a;--ok:#3ddc84}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:-20% -10% auto auto;width:900px;height:900px;background:radial-gradient(closest-side,rgba(224,20,29,.16),transparent 70%);pointer-events:none;z-index:0}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px 160px}
+.mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
+header .brand{display:flex;align-items:center;gap:16px}
+header img{height:26px;display:block}
+header .tag{color:var(--mut)}
+.state{display:flex;align-items:center;gap:8px;color:var(--mut)}
+.state i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.state.dirty i{background:var(--red2);box-shadow:0 0 10px var(--red2)}
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+h1{font:400 clamp(56px,9vw,132px)/.88 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.005em}
+h1 em{font-style:normal;color:var(--red)}
+.hero p{max-width:620px;color:var(--mut);font-size:18px;margin:22px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.steps div{padding:18px 22px 6px 0}
+.steps b{display:block;font:400 34px/1 Anton,sans-serif;color:var(--red);margin-bottom:8px}
+.steps span{color:var(--mut);font-size:15px}
+section{padding:56px 0 8px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line2);padding-bottom:14px;margin-bottom:6px}
+h2{font:400 44px/1 Anton,sans-serif;text-transform:uppercase;margin:0}
+h2 small{font:500 12px "IBM Plex Mono",monospace;color:var(--red2);letter-spacing:.1em;vertical-align:top;margin-right:12px}
+.sh p{margin:0;color:var(--mut);max-width:460px;font-size:15px;text-align:right}
+/* OBS */
+.obs{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;padding-top:24px}
+.obs ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.obs li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--line);color:var(--mut)}
+.obs li:before{content:counter(s,decimal-leading-zero);font:500 13px "IBM Plex Mono",monospace;color:var(--red2);padding-top:3px}
+.obs li b{color:var(--tx);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:4px;margin-bottom:18px}
+.seg button{all:unset;cursor:pointer;padding:9px 18px;border-radius:999px;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.05em;color:var(--mut)}
+.seg button.on{background:var(--tx);color:#000}
+.big{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:22px 26px;background:var(--red);color:#fff;border-radius:999px;font:400 26px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;transition:.2s}
+.big:hover{background:var(--red2);transform:translateY(-1px)}
+.big span{font:500 12px "IBM Plex Mono",monospace;opacity:.8}
+.note{color:var(--dim);font-size:14px;margin-top:14px}
+.note a{color:var(--mut)}
+/* overlays */
+.grp{padding:26px 0 0}
+.grp h3{margin:0 0 4px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red2)}
+.row{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.th{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#151517 repeating-linear-gradient(45deg,#18181a 0 12px,#1c1c1f 12px 24px)}
+.th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th video{object-fit:contain}
+.th iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+.row .t b{display:block;font-size:19px;font-weight:600}
+.row .t span{color:var(--mut);font-size:14.5px}
+.row .t code{display:block;margin-top:6px;font:12px "IBM Plex Mono",monospace;color:var(--dim);word-break:break-all}
+.acts{display:flex;gap:8px}
+.btn{all:unset;cursor:pointer;padding:10px 16px;border:1px solid var(--line2);border-radius:999px;font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--tx)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+details.more summary{cursor:pointer;list-style:none;padding:18px 0;color:var(--mut);border-bottom:1px solid var(--line)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:before{content:"+ ";color:var(--red2)}
+details.more[open] summary:before{content:"– "}
+/* settings */
+.set{border-bottom:1px solid var(--line)}
+.set>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:8px;padding:22px 0}
+.set>summary::-webkit-details-marker{display:none}
+.set>summary .n{font:500 13px "IBM Plex Mono",monospace;color:var(--red2)}
+.set>summary b{font:400 28px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.set>summary span.s{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.set>summary .pl{width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;transition:.2s;font-size:18px;color:var(--mut)}
+.set[open]>summary .pl{transform:rotate(45deg);border-color:var(--red2);color:var(--red2)}
+.body{padding:0 0 30px 56px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 28px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.w{grid-column:1/-1}
+.f label{font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.f small{color:var(--dim);font-size:13px}
+input[type=text],input[type=number],input[type=url],select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line2);color:var(--tx);font:500 20px Archivo,sans-serif;padding:8px 0;outline:none;border-radius:0;transition:border-color .15s}
+textarea{font-size:17px;resize:vertical;min-height:44px}
+select{font-size:17px}
+select option{background:#111}
+input:focus,select:focus,textarea:focus{border-color:var(--red2)}
+input[type=number]{max-width:160px}
+.sw{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:17px}
+.sw input{display:none}
+.sw i{width:52px;height:30px;border-radius:999px;background:#2a2a2d;position:relative;transition:.2s;flex:none}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--red)}
+.sw input:checked+i:after{left:25px}
+.col{display:flex;align-items:center;gap:14px}
+.col input[type=color]{width:52px;height:40px;border:0;background:none;padding:0;cursor:pointer}
+.list{grid-column:1/-1;display:flex;flex-direction:column}
+.li{display:grid;grid-template-columns:110px 1fr 1fr 36px;gap:18px;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
+.li.two{grid-template-columns:1fr 1.6fr 36px}
+.x{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--dim);border:1px solid var(--line)}
+.x:hover{color:var(--red2);border-color:var(--red2)}
+.add{margin-top:14px;align-self:flex-start}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:1px solid var(--line2);border-radius:999px;cursor:pointer;font-size:14.5px;user-select:none;transition:.15s}
+.chip video{width:64px;height:36px;object-fit:contain;background:#151517;border-radius:6px}
+.chip.on{border-color:var(--red2);background:rgba(224,20,29,.12)}
+.chip .ord{font:600 12px "IBM Plex Mono",monospace;color:var(--red2);min-width:14px}
+.warn{grid-column:1/-1;color:var(--mut);font-size:14px;border-left:2px solid var(--red);padding:4px 0 4px 14px}
+/* save bar */
+.bar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:20;display:flex;align-items:center;gap:18px;padding:12px 12px 12px 24px;background:rgba(18,18,20,.92);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:999px;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 24px)}
+.bar.show{transform:translate(-50%,0)}
+.bar .msg{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .btn.red{padding:13px 22px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.on{display:flex}
+.modal .box{width:min(1280px,100%)}
+.modal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal .scr{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#1a1a1c repeating-linear-gradient(45deg,#1b1b1e 0 20px,#202024 20px 40px);border:1px solid var(--line2)}
+.modal iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0}
+/* pin */
+.gate{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.gate.off{display:none}
+.gate .in{width:min(440px,100%);text-align:center}
+.gate img{height:34px;margin-bottom:34px}
+.gate h1{font-size:64px}
+.gate p{color:var(--mut)}
+.gate input{text-align:center;font:400 46px Anton,sans-serif;letter-spacing:.35em;margin:24px 0 18px}
+.gate .big{justify-content:center}
+.gate .err{color:var(--red2);min-height:24px;font-size:15px}
+.toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-220%);visibility:hidden;z-index:50;background:var(--tx);color:#000;padding:12px 20px;border-radius:999px;font-weight:600;transition:.3s}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);display:flex;justify-content:space-between;gap:12px}
+@media (max-width:820px){
+  .wrap{padding:0 16px 150px}
+  .steps,.obs{grid-template-columns:1fr}
+  .obs{gap:28px}
+  .sh{flex-direction:column;align-items:flex-start}.sh p{text-align:left}
+  h2{font-size:36px}
+  .row{grid-template-columns:120px 1fr;gap:14px}
+  .acts{grid-column:1/-1}
+  .body{padding-left:0;grid-template-columns:1fr}
+  .set>summary{grid-template-columns:40px 1fr auto}
+  .li{grid-template-columns:1fr 1fr 36px}.li select{grid-column:1/-1}
+  .li.two{grid-template-columns:1fr 36px}.li.two .f:nth-child(2){grid-column:1}
+  header .tag{display:none}
+  .bar{left:12px;right:12px;transform:translateY(160%);max-width:none}.bar.show{transform:none}
+  .bar .msg{white-space:normal;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="in">
+    <img src="o/assets/himera-wordmark-silver.webp" alt="HIMERA">
+    <h1>Panel <em>streamu</em></h1>
+    <p>Wpisz PIN, żeby zmieniać nakładki.</p>
+    <input type="text" id="pin" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••••">
+    <div class="err" id="pinErr"></div>
+    <button class="big" id="pinGo">Wejdź</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="o/assets/himera-wordmark-silver.webp" alt="HIMERA"><span class="tag mono">Panel streamu · OBS</span></div>
+    <div class="state mono" id="state"><i></i><span>Wszystko zapisane</span></div>
+  </header>
+
+  <div class="hero">
+    <h1>Twoje nakładki.<br><em>Twoje zasady.</em></h1>
+    <p>Wszystkie nakładki Himery w jednym miejscu. Zmieniasz kod, procent albo tekst tutaj, a na streamie zmienia się samo, nawet w trakcie live.</p>
+    <div class="steps">
+      <div><b>01</b><span>Raz pobierasz plik scen i wgrywasz go do OBS.</span></div>
+      <div><b>02</b><span>Przed streamem wybierasz scenę w OBS jak zawsze.</span></div>
+      <div><b>03</b><span>Kody, teksty i czasy zmieniasz tylko na tej stronie.</span></div>
+    </div>
+  </div>
+
+  <section id="obs">
+    <div class="sh"><h2><small>01</small>Wgraj do OBS</h2><p>Robisz to tylko raz. Potem OBS sam bierze wszystko z tej strony.</p></div>
+    <div class="obs">
+      <div>
+        <ol>
+          <li><span>Wybierz swój komputer i kliknij <b>Pobierz plik scen</b>.</span></li>
+          <li><span>W OBS na górze: <b>Kolekcja scen → Importuj</b>, wskaż pobrany plik i kliknij <b>Importuj</b>.</span></li>
+          <li><span>Znowu <b>Kolekcja scen</b> i wybierz <b>HIMERA</b>. Pojawią się wszystkie sceny.</span></li>
+          <li><span>Dwuklik na źródło <b>Kamera</b> i wybierz swoją kamerkę. Tak samo <b>Gra</b>. Wystarczy raz, działa we wszystkich scenach.</span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="seg" id="os"><button data-os="win" class="on">Windows</button><button data-os="mac">Mac</button></div>
+        <button class="big" id="dl">Pobierz plik scen <span>HIMERA.json</span></button>
+        <p class="note">W środku: Start, Just Chatting, Gaming, Gaming z gościem, Ekipa 1–4, wersje z Moly, Zaraz wracam i Koniec.<br>Przejście z BMW: <a href="o/himera-przejscie.webm" download>pobierz plik</a>, potem w OBS <b>Przejścia scen → + → Stinger</b>, punkt przejścia 1000 ms.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="nakladki">
+    <div class="sh"><h2><small>02</small>Nakładki</h2><p>Każda nakładka to link. Są już w pliku scen, ale możesz też skopiować link i dodać go w OBS jako źródło Przeglądarka, 1920 × 1080.</p></div>
+    <div id="groups"></div>
+  </section>
+
+  <section id="ustawienia">
+    <div class="sh"><h2><small>03</small>Ustawienia</h2><p>Zmień, kliknij Zapisz na dole. Na streamie pojawi się w ciągu minuty.</p></div>
+    <div id="sets"></div>
+  </section>
+
+  <footer class="mono"><span>HIMERA × The Domain</span><a href="#" id="logout">Wyloguj</a></footer>
+</div>
+
+<div class="bar" id="bar"><span class="msg" id="barMsg">Masz niezapisane zmiany</span><button class="btn" id="undo">Cofnij</button><button class="btn red" id="save">Zapisz</button></div>
+
+<div class="modal" id="modal"><div class="box"><div class="top"><b id="mTitle"></b><button class="btn" id="mClose">Zamknij</button></div><div class="scr" id="mScr"></div><p class="note">Podgląd pokazuje zapisane ustawienia. Szare pola to miejsca na kamerę i grę.</p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var BASE = location.origin + '/o/';
+  var S = null, ORIG = '', PIN = '';
+  try { PIN = localStorage.getItem('himera_pin') || ''; } catch (e) {}
+
+  /* ---------- lista nakładek ---------- */
+  var MOLY_ANIM = [
+    ['01-link-w-opisie-prawy-dol', 'Link w opisie'], ['04-kod-zawieszka-prawy-gora', 'Kod, zawieszka'], ['07-belka-kod', 'Belka z kodem'],
+    ['08-belka-link-kod-doda-sie-sam', 'Kod doda się sam'], ['09-kliknij-link-strzalka', 'Kliknij link'], ['10-produkt-harmony', 'Harmony'],
+    ['11-produkt-immuno', 'Immuno'], ['12-produkt-glow-up', 'Glow Up'], ['13-zestaw-cena', 'Zestaw i cena'], ['14-naklejka-prezent-do-skarpety', 'Prezent do skarpety']
+  ];
+  var GROUPS = [
+    { t: 'Bez Moly', items: [
+      ['just-chatting', 'Just Chatting', 'Rozmowy z czatem. Kamera na cały ekran, czat po prawej, baner na dole.', '1-just-chatting.jpg'],
+      ['gaming', 'Gaming', 'Granie. Kamerka w prawym górnym rogu, czat, co jakiś czas karta z kodem.', '3-gaming.jpg'],
+      ['gaming-kwadrat', 'Gaming · ostre rogi', 'To samo co Gaming, kamerka bez zaokrągleń.', ''],
+      ['gaming-2', 'Gaming z gościem', 'Dwie kamerki u góry: Ty po prawej, gość po lewej.', ''],
+      ['ekipa-1', 'Ekipa · 1 kamerka', 'Kamerka u góry, gra na środku.', '7-ekipa-1-kamerka.jpg'],
+      ['ekipa-2', 'Ekipa · 2 kamerki', 'Dwie kamerki u góry, gra na środku.', '8-ekipa-2-kamerki.jpg'],
+      ['ekipa-3', 'Ekipa · 3 kamerki', 'Trzy kamerki u góry, gra na środku.', '9-ekipa-3-kamerki.jpg'],
+      ['ekipa-4', 'Ekipa · 4 kamerki', 'Cztery kamerki u góry, gra na środku.', '10-ekipa-4-kamerki.jpg']
+    ] },
+    { t: 'Z Moly', items: [
+      ['just-chatting-moly', 'Just Chatting × Moly', 'Just Chatting z BMW i banerem Moly na stałe w lewym dolnym rogu.', 'just-chatting-moly.jpg'],
+      ['gaming-2-moly', 'Gaming z gościem × Moly', 'Gaming z gościem i banerem Moly.', 'gaming-2-moly.jpg'],
+      ['moly/rotacja', 'Animacje Moly po kolei', 'Kładziesz nad dowolną sceną. Co kilka minut wyskakuje jedna animacja z listy w ustawieniach.', 'vid:07-belka-kod']
+    ] },
+    { t: 'Przerwy', items: [
+      ['start', 'Zaraz startujemy', 'Odliczanie przed streamem.', '4-zaraz-startujemy.jpg'],
+      ['zaraz-wracam', 'Zaraz wracam', 'Przerwa z odliczaniem.', '5-zaraz-wracam.jpg'],
+      ['koniec', 'Koniec streamu', 'Podziękowanie i social media.', '6-dzieki-za-stream.jpg']
+    ] }
+  ];
+  function url(f) { return BASE + f; }
+  function thumb(img, f) {
+    if (img && img.indexOf('vid:') === 0) return '<video src="o/moly/anim/' + img.slice(4) + '.webm" muted loop autoplay playsinline></video>';
+    if (img) return '<img src="img/' + img + '" alt="" loading="lazy">';
+    return '<iframe data-src="' + url(f) + '?preview&demo" loading="lazy" tabindex="-1"></iframe>';
+  }
+  function row(it) {
+    return '<div class="row"><div class="th">' + thumb(it[3], it[0]) + '</div><div class="t"><b>' + it[1] + '</b><span>' + it[2] + '</span><code>' + url(it[0]) + '</code></div>' +
+      '<div class="acts"><button class="btn" data-prev="' + it[0] + '" data-name="' + it[1] + '">Podgląd</button><button class="btn" data-copy="' + url(it[0]) + '">Kopiuj link</button></div></div>';
+  }
+  var g = GROUPS.map(function (G) { return '<div class="grp"><h3>' + G.t + '</h3>' + G.items.map(row).join('') + '</div>'; }).join('');
+  g += '<details class="more"><summary>Pojedyncze animacje Moly (10)</summary>' + MOLY_ANIM.map(function (a) {
+    return row(['moly/moly-' + a[0], 'Moly · ' + a[1], 'Wyskakuje sama co kilka minut. Czas ustawiasz w Animacje Moly.', 'vid:' + a[0]]);
+  }).join('') + '</details>';
+  $('#groups').innerHTML = g;
+  function fitFrames() {
+    $$('.th iframe').forEach(function (f) {
+      if (!f.src && f.getAttribute('data-src')) f.src = f.getAttribute('data-src');
+      f.style.transform = 'scale(' + (f.parentNode.clientWidth / 1920) + ')';
+    });
+    var mf = $('#mScr iframe'); if (mf) mf.style.transform = 'scale(' + ($('#mScr').clientWidth / 1920) + ')';
+  }
+  addEventListener('resize', fitFrames);
+
+  /* ---------- podgląd i kopiowanie ---------- */
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-copy]');
+    if (c) {
+      var t = c.getAttribute('data-copy');
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { c.textContent = 'Skopiowane'; c.classList.add('ok'); setTimeout(function () { c.textContent = 'Kopiuj link'; c.classList.remove('ok'); }, 1600); })
+        .catch(function () { prompt('Skopiuj link:', t); });
+    }
+    var p = e.target.closest('[data-prev]');
+    if (p) {
+      $('#mTitle').textContent = p.getAttribute('data-name');
+      $('#mScr').innerHTML = '<iframe src="' + url(p.getAttribute('data-prev')) + '?preview&demo&test"></iframe>';
+      $('#modal').classList.add('on'); fitFrames();
+    }
+  });
+  function closeModal() { $('#modal').classList.remove('on'); $('#mScr').innerHTML = ''; }
+  $('#mClose').onclick = closeModal;
+  $('#modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeModal(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  /* ---------- ustawienia ---------- */
+  function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, S); }
+  function set(path, v) { var ks = path.split('.'), o = S; for (var i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null) o[ks[i]] = {}; o = o[ks[i]]; } o[ks[ks.length - 1]] = v; changed(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function F(p, label, type, hint, wide) {
+    var v = get(p), h = hint ? '<small>' + hint + '</small>' : '';
+    if (type === 'sw') return '<div class="f' + (wide ? ' w' : '') + '"><label class="sw"><input type="checkbox" data-p="' + p + '"' + (v ? ' checked' : '') + '><i></i>' + label + '</label>' + h + '</div>';
+    if (type === 'color') return '<div class="f"><label>' + label + '</label><div class="col"><input type="color" data-p="' + p + '" value="' + esc(v) + '"><input type="text" data-p="' + p + '" value="' + esc(v) + '" style="max-width:140px"></div>' + h + '</div>';
+    if (type === 'area') return '<div class="f w"><label>' + label + '</label><textarea data-p="' + p + '" rows="2">' + esc(v) + '</textarea>' + h + '</div>';
+    return '<div class="f' + (wide ? ' w' : '') + '"><label>' + label + '</label><input type="' + (type || 'text') + '" data-p="' + p + '"' + (type === 'number' ? ' data-num="1" step="any" min="0"' : '') + ' value="' + esc(v) + '">' + h + '</div>';
+  }
+  var SECTIONS = [
+    ['Kod na sklep', 'Kod i rabat Himery: baner, karta w Gaming, powiadomienia.', function () {
+      return F('himera.promo.code', 'Kod', 'text', 'Wpisz dokładnie tak jak w Shopify, np. WINTERDROP.') + F('himera.promo.percent', 'Rabat w %', 'number') +
+        F('himera.promo.name', 'Napis nad kodem') + F('himera.promo.line', 'Dopisek pod rabatem', 'text', 'np. na cały sklep') +
+        F('himera.promo.until', 'Do kiedy', 'text', 'np. do 24.12. Puste = nie pokazuje.') +
+        '<div class="warn">Kod wpisany w powiadomieniach (punkt 08) zmieniasz osobno, bo to zwykły tekst.</div>';
+    }],
+    ['Moly · BMW z banerem', 'Auto wjeżdża z banerem Moly w scenach z Moly.', function () {
+      return F('himera.moly.enabled', 'Moly włączone', 'sw', '', true) + F('himera.moly.code', 'Kod Moly') + F('himera.moly.percent', 'Rabat', 'text', 'Razem ze znakiem, np. -10%') +
+        F('himera.moly.kicker', 'Napis nad kodem', 'text', 'np. Mikołajki z Moly') + F('himera.moly.link', 'Link', 'text', 'np. molylabs.pl/bruno') +
+        F('himera.moly.everyMinutes', 'Co ile minut wjeżdża', 'number', 'Just Chatting × Moly ma baner na stałe.') + F('himera.moly.holdSeconds', 'Ile sekund stoi', 'number') +
+        F('himera.moly.firstAfterSeconds', 'Pierwszy raz po (sekund)', 'number');
+    }],
+    ['Animacje Moly', 'Które animacje wyskakują po kolei i jak często.', function () {
+      var list = get('moly.rotacja.list') || [];
+      return '<div class="chips" id="anims">' + MOLY_ANIM.map(function (a) {
+        var i = list.indexOf(a[0]);
+        return '<div class="chip' + (i > -1 ? ' on' : '') + '" data-anim="' + a[0] + '"><video src="o/moly/anim/' + a[0] + '.webm" muted loop autoplay playsinline></video><span class="ord">' + (i > -1 ? i + 1 : '') + '</span>' + a[1] + '</div>';
+      }).join('') + '</div>' +
+        F('moly.rotacja.everyMinutes', 'Co ile minut', 'number') + F('moly.rotacja.firstAfterSeconds', 'Pierwsza po (sekund)', 'number') +
+        F('moly.everyMinutes', 'Pojedyncze animacje: co ile minut', 'number', 'Dotyczy animacji dodanych osobno.') +
+        '<div class="warn">Animacje mają tekst na stałe (kod BRUNO, -15%). Jeśli kod Moly się zmieni, odznacz animacje z kodem i zostaw produktowe.</div>';
+    }],
+    ['Kanał Kick', 'Skąd czat bierze wiadomości.', function () {
+      return F('himera.channel', 'Nazwa kanału', 'text', 'Z adresu kick.com/NAZWA') + F('himera.chatroomId', 'ID czatu', 'text', 'Puste = nakładka sama spróbuje znaleźć.');
+    }],
+    ['Marka i sklep', 'Adresy, Instagram i kolor akcentu.', function () {
+      return F('himera.shop', 'Adres sklepu na ekranie') + F('himera.shopUrl', 'Link w kodzie QR', 'url') + F('himera.instagram', 'Instagram marki') +
+        F('himera.streamerIg', 'Podpis pod kamerką') + F('himera.accent', 'Kolor akcentu', 'color', 'Czerwony Himery to #ff2e3a');
+    }],
+    ['Baner na dole', 'Slajdy w Just Chatting. Klikaj, żeby włączyć i ustawić kolejność.', function () {
+      var on = get('himera.banner') || [], all = [['promo', 'Kod na sklep'], ['yt', 'Odcinek YouTube'], ['shop', 'Sklep'], ['social', 'Social media']];
+      return '<div class="chips" id="banner">' + all.map(function (a) { var i = on.indexOf(a[0]); return '<div class="chip' + (i > -1 ? ' on' : '') + '" data-ban="' + a[0] + '" style="padding-left:14px"><span class="ord">' + (i > -1 ? i + 1 : '') + '</span>' + a[1] + '</div>'; }).join('') + '</div>' +
+        F('himera.slideSeconds', 'Ile sekund jeden slajd', 'number') + F('himera.shopLine', 'Opis na slajdzie Sklep', 'area');
+    }],
+    ['Odcinek YouTube', 'Slajd z ostatnim odcinkiem. Miniatura pobiera się sama.', function () {
+      return F('himera.youtube.id', 'Link do filmu', 'text', 'Wklej cały link z YouTube albo samo ID.', true) + F('himera.youtube.title', 'Tytuł', 'text', 'Puste = pobierze się sam.') + F('himera.youtube.channel', 'Podpis');
+    }],
+    ['Social media', 'Karta z kontami i slajd w banerze.', function () {
+      var l = get('himera.socials') || [];
+      return '<div class="list" data-list="himera.socials">' + l.map(function (s, i) {
+        return '<div class="li"><select data-p="himera.socials.' + i + '.type">' + [['ig', 'Instagram'], ['yt', 'YouTube'], ['kick', 'Kick'], ['shop', 'Inne']].map(function (o) { return '<option value="' + o[0] + '"' + (s.type === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+          F('himera.socials.' + i + '.handle', 'Konto') + F('himera.socials.' + i + '.note', 'Podpis') + '<button class="x" data-del="himera.socials" data-i="' + i + '">✕</button></div>';
+      }).join('') + '<button class="btn add" data-add="himera.socials">+ Dodaj konto</button></div>';
+    }],
+    ['Powiadomienia', 'Okienka, które co jakiś czas wyskakują w Just Chatting.', function () {
+      var l = get('himera.toasts') || [];
+      return '<div class="list" data-list="himera.toasts">' + l.map(function (s, i) {
+        return '<div class="li two">' + F('himera.toasts.' + i + '.title', 'Tytuł') + F('himera.toasts.' + i + '.text', 'Tekst') + '<button class="x" data-del="himera.toasts" data-i="' + i + '">✕</button></div>';
+      }).join('') + '<button class="btn add" data-add="himera.toasts">+ Dodaj powiadomienie</button></div>' +
+        F('himera.toastEverySeconds', 'Co ile sekund', 'number', '0 = wyłączone') + F('himera.toastShowSeconds', 'Ile sekund widać', 'number');
+    }],
+    ['Karta z kodem w Gaming', 'Karta z kodem, która wjeżdża w scenach Gaming.', function () {
+      return F('himera.promoEveryMinutes', 'Co ile minut', 'number') + F('himera.promoShowSeconds', 'Ile sekund widać', 'number');
+    }],
+    ['Czat', 'Wygląd czatu z Kicka na ekranie.', function () {
+      return F('himera.chat.max', 'Ile wiadomości naraz', 'number') + F('himera.chat.hideAfterSeconds', 'Znikają po (sekund)', 'number', '0 = nie znikają') + F('himera.chat.showBadges', 'Pokazuj odznaki MOD, VIP, SUB', 'sw', '', true);
+    }],
+    ['Przerwy', 'Teksty na ekranach Start, Zaraz wracam i Koniec.', function () {
+      var n = { start: 'Zaraz startujemy', brb: 'Zaraz wracam', end: 'Koniec' };
+      return Object.keys(n).map(function (k) {
+        return '<div class="f w"><label style="color:var(--red2)">' + n[k] + '</label></div>' + F('himera.scenes.' + k + '.kicker', 'Mały napis u góry') + F('himera.scenes.' + k + '.sub', 'Zdanie pod spodem') +
+          F('himera.scenes.' + k + '.a', 'Duży napis, linia 1') + F('himera.scenes.' + k + '.b', 'Duży napis, linia 2');
+      }).join('') + F('himera.defaultMinutes', 'Odliczanie (minuty)', 'number');
+    }],
+    ['Ekipa', 'Podpisy pod kamerkami w scenach Ekipa i Gaming z gościem.', function () {
+      return [0, 1, 2, 3].map(function (i) { return F('himera.squad.names.' + i, 'Kamerka ' + (i + 1)); }).join('');
+    }]
+  ];
+  var OPEN = {};
+  function render() {
+    $('#sets').innerHTML = SECTIONS.map(function (s, i) {
+      return '<details class="set" data-i="' + i + '"' + (OPEN[i] ? ' open' : '') + '><summary><span class="n">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span><b>' + s[0] + '</b><span class="s">' + s[1] + '</span></span><span class="pl">+</span></summary><div class="body">' + s[2]() + '</div></details>';
+    }).join('');
+    $$('.set').forEach(function (d) { d.addEventListener('toggle', function () { OPEN[d.getAttribute('data-i')] = d.open; }); });
+  }
+  function ytId(v) { var m = String(v).match(/(?:v=|youtu\.be\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : String(v).trim(); }
+  document.addEventListener('input', function (e) {
+    var el = e.target, p = el.getAttribute && el.getAttribute('data-p'); if (!p || !S) return;
+    var v = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.getAttribute('data-num')) v = v === '' ? 0 : parseFloat(v);
+    if (p === 'himera.youtube.id') v = ytId(v);
+    if (el.type === 'color') { var t = el.parentNode.querySelector('input[type=text]'); if (t) t.value = v; }
+    if (p === 'himera.accent' && el.type === 'text') { var c = el.parentNode.querySelector('input[type=color]'); if (c && /^#[0-9a-f]{6}$/i.test(v)) c.value = v; }
+    set(p, v);
+  });
+  document.addEventListener('change', function (e) { var el = e.target; if (el.tagName === 'SELECT' && el.getAttribute('data-p')) set(el.getAttribute('data-p'), el.value); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-anim]');
+    if (a) { var l = (get('moly.rotacja.list') || []).slice(), k = a.getAttribute('data-anim'), i = l.indexOf(k); if (i > -1) l.splice(i, 1); else l.push(k); set('moly.rotacja.list', l); render(); return; }
+    var b = e.target.closest('[data-ban]');
+    if (b) { var lb = (get('himera.banner') || []).slice(), kb = b.getAttribute('data-ban'), ib = lb.indexOf(kb); if (ib > -1) lb.splice(ib, 1); else lb.push(kb); set('himera.banner', lb); render(); return; }
+    var d = e.target.closest('[data-del]');
+    if (d) { var ld = get(d.getAttribute('data-del')).slice(); ld.splice(+d.getAttribute('data-i'), 1); set(d.getAttribute('data-del'), ld); render(); return; }
+    var ad = e.target.closest('[data-add]');
+    if (ad) { var p = ad.getAttribute('data-add'), la = (get(p) || []).slice(); la.push(p === 'himera.socials' ? { type: 'ig', handle: '', note: '' } : { title: '', text: '' }); set(p, la); render(); }
+  });
+
+  /* ---------- zapis ---------- */
+  function snap() { return JSON.stringify({ himera: S.himera, moly: S.moly }); }
+  function changed() {
+    var dirty = snap() !== ORIG;
+    $('#bar').classList.toggle('show', dirty);
+    $('#state').classList.toggle('dirty', dirty);
+    $('#state span').textContent = dirty ? 'Niezapisane zmiany' : 'Wszystko zapisane';
+    $('#barMsg').textContent = 'Masz niezapisane zmiany';
+  }
+  function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 3200); }
+  $('#undo').onclick = function () { var o = JSON.parse(ORIG); S.himera = o.himera; S.moly = o.moly; render(); changed(); };
+  $('#save').onclick = function () {
+    var btn = this; btn.disabled = true; btn.textContent = 'Zapisuję…';
+    fetch('api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: PIN, himera: S.himera, moly: S.moly }) })
+      .then(function (r) { if (r.status === 401) throw new Error('pin'); if (!r.ok) throw new Error('x'); return r.json(); })
+      .then(function (j) {
+        ORIG = snap(); S.stamp = j.stamp;
+        try { localStorage.setItem('himera_last', JSON.stringify({ stamp: j.stamp, himera: S.himera, moly: S.moly })); } catch (e) {}
+        changed(); toast('Zapisane. Na streamie w ciągu minuty.');
+      })
+      .catch(function (e) { if (e.message === 'pin') { showGate('PIN się zmienił. Wpisz nowy.'); } else toast('Nie udało się zapisać. Spróbuj jeszcze raz.'); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Zapisz'; });
+  };
+  addEventListener('beforeunload', function (e) { if (S && snap() !== ORIG) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- plik scen do OBS ---------- */
+  var OS = 'win';
+  $$('#os button').forEach(function (b) { b.onclick = function () { OS = b.getAttribute('data-os'); $$('#os button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+  function uuid() { return (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); })); }
+  function buildObs() {
+    var sources = [], byName = {}, order = [];
+    function src(name, id, settings) {
+      var s = { id: id, versioned_id: id, name: name, uuid: uuid(), settings: settings || {}, enabled: true, flags: 0, mixers: 255, volume: 1, balance: 0.5, muted: false, sync: 0, push_to_mute: false, push_to_talk: false, monitoring_type: 0, deinterlace_mode: 0, deinterlace_field_order: 0, private_settings: {}, hotkeys: {}, filters: [] };
+      sources.push(s); byName[name] = s; return s;
+    }
+    function web(name, file, restart) {
+      return src(name, 'browser_source', { url: url(file), width: 1920, height: 1080, is_local_file: false, fps_custom: true, fps: 60, reroute_audio: false, shutdown: !!restart, restart_when_active: !!restart, css: 'body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }' });
+    }
+    src('Kamera', OS === 'mac' ? 'av_capture_input_v2' : 'dshow_input', {});
+    if (OS === 'mac') src('Gra', 'screen_capture', {}); else src('Gra', 'game_capture', { capture_mode: 'any_fullscreen' });
+    web('MOLY · animacje', 'moly/rotacja');
+    function item(name, k, x, y, w, h) {
+      var s = byName[name];
+      return { name: name, source_uuid: s.uuid, visible: true, locked: false, rot: 0, pos: { x: x || 0, y: y || 0 }, scale: { x: 1, y: 1 }, align: 5,
+        bounds_type: w ? 2 : 0, bounds_align: 0, bounds_crop: false, bounds: { x: w || 0, y: h || 0 }, crop_left: 0, crop_top: 0, crop_right: 0, crop_bottom: 0,
+        id: k, group_item_backup: false, scale_filter: 'disable', blend_method: 'default', blend_type: 'normal', show_transition: { duration: 0 }, hide_transition: { duration: 0 }, private_settings: {} };
+    }
+    function scene(name, parts) {
+      var items = parts.map(function (p, i) { return item(p[0], i + 1, p[1], p[2], p[3], p[4]); });
+      src(name, 'scene', { id_counter: items.length, custom_size: false, items: items });
+      byName[name].mixers = 0; order.push({ name: name });
+    }
+    function ov(sceneName, file, restart) { web('Nakładka · ' + sceneName, file, restart); return ['Nakładka · ' + sceneName]; }
+    var CAMFULL = ['Kamera', 0, 0, 1920, 1080], GAME = ['Gra', 0, 0, 1920, 1080];
+    scene('Start', [ov('Start', 'start', true)]);
+    scene('Just Chatting', [CAMFULL, ov('Just Chatting', 'just-chatting')]);
+    scene('Just Chatting × Moly', [CAMFULL, ov('Just Chatting × Moly', 'just-chatting-moly'), ['MOLY · animacje']]);
+    scene('Gaming', [GAME, ['Kamera', 1496, 40, 384, 216], ov('Gaming', 'gaming')]);
+    scene('Gaming · ostre rogi', [GAME, ['Kamera', 1496, 40, 384, 216], ov('Gaming · ostre rogi', 'gaming-kwadrat')]);
+    scene('Gaming z gościem', [GAME, ['Kamera', 1400, 40, 480, 270], ov('Gaming z gościem', 'gaming-2')]);
+    scene('Gaming z gościem × Moly', [GAME, ['Kamera', 1400, 40, 480, 270], ov('Gaming z gościem × Moly', 'gaming-2-moly'), ['MOLY · animacje']]);
+    var EK = { 1: [736, 448, 252], 2: [502, 448, 252], 3: [268, 448, 252], 4: [50, 440, 248] };
+    [1, 2, 3, 4].forEach(function (n) { scene('Ekipa ' + n, [['Gra', 313, 312, 1294, 728], ['Kamera', EK[n][0], 40, EK[n][1], EK[n][2]], ov('Ekipa ' + n, 'ekipa-' + n)]); });
+    scene('Zaraz wracam', [ov('Zaraz wracam', 'zaraz-wracam', true)]);
+    scene('Koniec', [ov('Koniec', 'koniec', true)]);
+    return { name: 'HIMERA', current_scene: 'Start', current_program_scene: 'Start', scene_order: order, sources: sources, groups: [], quick_transitions: [], transitions: [], saved_projectors: [], transition_duration: 300, preview_locked: false, scaling_enabled: false, scaling_level: 0, scaling_off_x: 0, scaling_off_y: 0, modules: {}, resolution: { x: 1920, y: 1080 } };
+  }
+  $('#dl').onclick = function () {
+    var blob = new Blob([JSON.stringify(buildObs(), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'HIMERA-' + (OS === 'mac' ? 'mac' : 'windows') + '.json';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast('Pobrane. Teraz w OBS: Kolekcja scen → Importuj.');
+  };
+
+  /* ---------- start ---------- */
+  function load() {
+    return fetch('api/config?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
+      try { var l = JSON.parse(localStorage.getItem('himera_last') || 'null'); if (l && l.stamp > (c.stamp || 0)) { c.himera = l.himera; c.moly = l.moly; c.stamp = l.stamp; } } catch (e) {}
+      S = c; ORIG = snap(); render(); changed(); fitFrames();
+    });
+  }
+  function showGate(msg) { $('#gate').classList.remove('off'); $('#pinErr').textContent = msg || ''; $('#pin').value = ''; setTimeout(function () { $('#pin').focus(); }, 50); }
+  function tryPin(p, silent) {
+    return fetch('api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: p, check: true }) }).then(function (r) {
+      if (!r.ok) { if (!silent) $('#pinErr').textContent = 'Zły PIN. Spróbuj jeszcze raz.'; else showGate(); return; }
+      PIN = p; try { localStorage.setItem('himera_pin', p); } catch (e) {}
+      $('#gate').classList.add('off'); load();
+    }).catch(function () { $('#pinErr').textContent = 'Brak internetu? Spróbuj jeszcze raz.'; });
+  }
+  $('#pinGo').onclick = function () { $('#pinErr').textContent = 'Sprawdzam…'; tryPin($('#pin').value.trim()); };
+  $('#pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#pinGo').click(); });
+  $('#logout').onclick = function (e) { e.preventDefault(); try { localStorage.removeItem('himera_pin'); } catch (x) {} PIN = ''; showGate(); };
+  if (PIN) tryPin(PIN, true); else showGate();
+})();
+</script>
+</body>
+</html>
