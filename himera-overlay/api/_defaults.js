@@ -2,6 +2,7 @@ module.exports = {
   "himera": {
     "channel": "brunowatyhmr",
     "chatroomId": "85191243",
+    "channelId": "85480149",
     "brand": "HIMERA",
     "shop": "himeradrop.com",
     "shopUrl": "https://himeradrop.com",

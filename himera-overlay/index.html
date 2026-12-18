@@ -343,7 +343,7 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
         '<div class="warn">Animacje mają tekst na stałe (kod BRUNO, -15%). Jeśli kod Moly się zmieni, odznacz animacje z kodem i zostaw produktowe.</div>';
     }],
     ['Kanał Kick', 'Skąd czat bierze wiadomości.', function () {
-      return F('himera.channel', 'Nazwa kanału', 'text', 'Z adresu kick.com/NAZWA') + F('himera.chatroomId', 'ID czatu', 'text', 'Puste = nakładka sama spróbuje znaleźć.');
+      return F('himera.channel', 'Nazwa kanału', 'text', 'Z adresu kick.com/NAZWA') + F('himera.channelId', 'ID kanału', 'text', 'Pierwsze "id" z kick.com/api/v2/channels/NAZWA. Puste = nakładka sama znajdzie.');
     }],
     ['Marka i sklep', 'Adresy, Instagram i kolor akcentu.', function () {
       return F('himera.shop', 'Adres sklepu na ekranie') + F('himera.shopUrl', 'Link w kodzie QR', 'url') + F('himera.instagram', 'Instagram marki') +
@@ -401,6 +401,7 @@ footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:v
     var v = el.type === 'checkbox' ? el.checked : el.value;
     if (el.getAttribute('data-num')) v = v === '' ? 0 : parseFloat(v);
     if (p === 'himera.youtube.id') v = ytId(v);
+    if (p === 'himera.channel') { set('himera.channelId', ''); var ci = document.querySelector('[data-p="himera.channelId"]'); if (ci) ci.value = ''; }
     if (el.type === 'color') { var t = el.parentNode.querySelector('input[type=text]'); if (t) t.value = v; }
     if (p === 'himera.accent' && el.type === 'text') { var c = el.parentNode.querySelector('input[type=color]'); if (c && /^#[0-9a-f]{6}$/i.test(v)) c.value = v; }
     set(p, v);

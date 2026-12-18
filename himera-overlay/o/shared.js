@@ -377,46 +377,43 @@
       setInterval(one, 2600);
     }
 
-    function connect(id) {
-      var ws, ping, retry = 1000;
-      function open() {
-        setStatus('ŁĄCZĘ', false);
-        try { ws = new WebSocket('wss://ws-us2.pusher.com/app/32cbd69e4b950bf97679?protocol=7&client=js&version=8.4.0&flash=false'); }
-        catch (e) { return later(); }
-        ws.onopen = function () {
-          retry = 1000;
-          ws.send(JSON.stringify({ event: 'pusher:subscribe', data: { auth: '', channel: 'chatrooms.' + id + '.v2' } }));
-        };
-        ws.onmessage = function (ev) {
-          var p; try { p = JSON.parse(ev.data); } catch (e) { return; }
-          var d = p.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { d = {}; } }
-          if (p.event === 'pusher:ping') { ws.send(JSON.stringify({ event: 'pusher:pong', data: {} })); return; }
-          if (p.event === 'pusher_internal:subscription_succeeded') { setStatus('LIVE', true); return; }
-          if (p.event === 'App\\Events\\ChatMessageEvent' && d) {
-            var s = d.sender || {}, idn = s.identity || {};
-            add({ id: d.id, user: s.username || 'anon', color: idn.color, badges: idn.badges || [], text: d.content || '' });
-          } else if (p.event === 'App\\Events\\MessageDeletedEvent' && d && d.message) {
-            del(d.message.id);
-          } else if (p.event === 'App\\Events\\ChatroomClearEvent') {
-            list.innerHTML = '';
-          }
-        };
-        ws.onclose = function () { setStatus('ŁĄCZĘ', false); later(); };
-        ws.onerror = function () { try { ws.close(); } catch (e) {} };
-        clearInterval(ping);
-        ping = setInterval(function () { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ event: 'pusher:ping', data: {} })); }, 60000);
+    /* Kick od października 2026 nie wpuszcza obcych stron na swój websocket (Pusher wyłączony,
+       Centrifugo tylko z Origin kick.com). Dlatego czytamy ostatnie wiadomości z publicznego
+       adresu kick.com/api/v2/channels/ID/messages co 2 s (to samo robi BetterChat). */
+    function poll(chId) {
+      var seen = {}, order = [], first = true, fails = 0;
+      setStatus('ŁĄCZĘ', false);
+      function norm(m) {
+        var s = m.sender || m.user || {}, idn = s.identity || {};
+        return { id: m.id, user: s.username || s.slug || 'anon', color: idn.color || s.color, badges: idn.badges || [], text: m.content || '', type: m.type, at: Date.parse(m.created_at || '') || 0 };
       }
-      function later() { setTimeout(open, retry); retry = Math.min(retry * 2, 30000); }
-      open();
+      function tick() {
+        fetch('https://kick.com/api/v2/channels/' + encodeURIComponent(chId) + '/messages?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (j) {
+            fails = 0; setStatus('LIVE', true);
+            var ms = (j && j.data && (j.data.messages || j.data)) || j.messages || [];
+            if (!Array.isArray(ms)) ms = [];
+            var fresh = [];
+            ms.forEach(function (m) { if (m && m.id != null && !seen[m.id]) { seen[m.id] = 1; order.push(m.id); fresh.push(norm(m)); } });
+            while (order.length > 400) delete seen[order.shift()];
+            fresh.sort(function (x, y) { return x.at - y.at; });
+            if (first) { first = false; var now = Date.now(); fresh = fresh.filter(function (m) { return !m.at || now - m.at < 15 * 60000; }).slice(-6); }
+            fresh.forEach(function (m) { if (!m.text || (m.type && m.type !== 'message' && m.type !== 'reply')) return; add(m); });
+          })
+          .catch(function () { fails++; setStatus('ŁĄCZĘ', false); })
+          .then(function () { setTimeout(tick, fails ? Math.min(2000 * (fails + 1), 15000) : 2000); });
+      }
+      tick();
     }
 
-    var id = H.get('chatroom', C.chatroomId);
     if (H.has('demo')) return demo();
-    if (id) return connect(id);
+    var chId = H.get('channelid', C.channelId);
+    if (chId) return poll(chId);
     if (C.channel && window.fetch) {
       fetch('https://kick.com/api/v2/channels/' + encodeURIComponent(C.channel))
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.chatroom && j.chatroom.id) connect(j.chatroom.id); else demo(); })
+        .then(function (j) { if (j && j.id) poll(j.id); else demo(); })
         .catch(demo);
     } else demo();
   };
